@@ -77,6 +77,7 @@
     function update() {
       ticking = false;
       var y = window.scrollY, d = y - last;
+      if (!still) nav.style.setProperty('--nav-tape', (y * -0.12).toFixed(1) + 'px'); // tape drifts with scroll (header.css)
       if (y < 120) { nav.classList.remove('nav-hidden'); last = y; return; }
       if (Math.abs(d) < 8) return; // ignore jitter; small moves add up
       if (d > 0 && !nav.contains(document.activeElement)) nav.classList.add('nav-hidden');

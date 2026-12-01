@@ -1,0 +1,59 @@
+/* header.css: the site header as a brand band, shared by every page.
+   Same language as the contact band and the portfolio cover: Grêmio blue,
+   ink type, and a black checker tape riding the bottom edge (it drifts a
+   little with scroll via --nav-tape, set in site.js). Loaded last in <head>
+   so it wins over each page's older floating-pill rules. */
+
+nav {
+  top: 0 !important;
+  padding: 10px 0 14px;
+  background: #4081e2;
+  color: #0a0d14;
+}
+nav::after {
+  content: ""; position: absolute; left: -1%; bottom: 0; width: 102%; height: 18px;
+  background: #0a0d14; opacity: 0.92; pointer-events: none;
+  transform: translateY(50%) rotate(-0.35deg);
+  -webkit-mask: url("img/doodles/svgChecker.svg") left center / auto 100% repeat-x;
+          mask: url("img/doodles/svgChecker.svg") left center / auto 100% repeat-x;
+  -webkit-mask-position: var(--nav-tape, 0px) center;
+          mask-position: var(--nav-tape, 0px) center;
+}
+nav.nav-hidden { transform: translateY(calc(-100% - 14px)) !important; }
+
+nav .nav-inner {
+  background: transparent !important; border: 0 !important; border-radius: 0 !important;
+  box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  padding: 0 !important;
+}
+nav .nav-name {
+  font-family: var(--s-display, "Anton", "Arial Narrow", Impact, sans-serif) !important;
+  font-weight: 400 !important; text-transform: uppercase; font-size: 21px !important;
+  letter-spacing: 0.02em !important; line-height: 1; color: #0a0d14 !important;
+}
+nav .nav-avatar { border-color: rgba(10,13,20,0.4) !important; }
+
+nav .nav-link { color: #0a0d14 !important; }
+nav .nav-link:hover { color: #0a0d14 !important; background: rgba(10,13,20,0.12) !important; }
+
+nav .theme-btn { background: transparent !important; border-color: rgba(10,13,20,0.4) !important; color: #0a0d14 !important; }
+nav .theme-btn:hover { background: rgba(10,13,20,0.12) !important; border-color: #0a0d14 !important; }
+
+nav .lang-switch { background: transparent !important; border-color: rgba(10,13,20,0.4) !important; }
+nav .lang-switch:hover { border-color: #0a0d14 !important; }
+nav .lang-opt { color: #0a0d14 !important; }
+nav .lang-knob { background: #0a0d14 !important; }
+nav .lang-switch[data-active="en"] .lang-opt[data-l="en"],
+nav .lang-switch[data-active="pt"] .lang-opt[data-l="pt"] { color: #ffffff !important; }
+
+nav .nav-cta { background: #0a0d14 !important; border-color: #0a0d14 !important; color: #ffffff !important; }
+nav .nav-cta:hover { background: #ffffff !important; border-color: #ffffff !important; color: #0a0d14 !important; }
+
+/* the site-blue focus ring would vanish on blue: ink here */
+nav a:focus-visible, nav button:focus-visible { outline: 2px solid #0a0d14 !important; outline-offset: 2px !important; }
+
+@media (max-width: 720px) {
+  nav { padding: 8px 0 11px; }
+  nav::after { height: 13px; }
+  nav .nav-name { font-size: 18px !important; }
+}

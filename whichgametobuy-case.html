@@ -52,7 +52,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400;1,700&family=Inter:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="doodles.css">
   <meta name="color-scheme" content="dark light">
 
@@ -919,6 +919,7 @@
 
   </style>
   <link rel="stylesheet" href="site.css"> <!-- new look: loaded after the page styles -->
+  <link rel="stylesheet" href="header.css"> <!-- header band: loaded last -->
 </head>
 
 <body>
@@ -1038,301 +1039,376 @@
         </a>
       </div>
 
-      <!-- ── HERO: the live product's chat experience ── -->
+      <!-- ── HERO: the product in its Dec 2026 look (warm editorial, hand-drawn).
+           Every answer, cover and reason below was captured from the real app. ── -->
       <style>
-        .chd-wrap {
-          margin-top: 64px;
-          border-radius: var(--radius-lg);
-          border: 1px solid rgba(255,255,255,0.08);
-          position: relative;
-          overflow: hidden;
+        .wg-stage {
+          --wg-bg: #0a0c08; --wg-surface: #181e14; --wg-surface-2: #212819; --wg-surface-3: #2a3220;
+          --wg-line: #353e2c; --wg-ink: #f3efe2; --wg-ink-dim: #a6b199; --wg-ink-faint: #76806a;
+          --wg-moss: #93aa78; --wg-lime: #cfe94e; --wg-lime-deep: #a8c62c; --wg-danger: #e8846b; --wg-amber: #e3b341;
+          --wg-display: "Bricolage Grotesque", var(--sans); --wg-body: "Hanken Grotesk", var(--sans); --wg-serif: "Instrument Serif", Georgia, serif;
+          position: relative; margin: 64px 0 0; overflow: hidden;
+          border-radius: var(--radius-lg); border: 1px solid rgba(243,239,226,0.08);
+          /* the product's own backdrop: amber glow up top, moss below, closed vignette */
           background:
-            radial-gradient(52rem 30rem ellipse at 12% -8%, rgba(147,170,120,0.13), transparent 60%),
-            radial-gradient(44rem 26rem ellipse at 96% 108%, rgba(207,233,78,0.08), transparent 60%),
-            #0d110c;
-          padding: 58px 24px 48px;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
+            radial-gradient(54rem 36rem ellipse at 14% -10%, rgba(227,179,65,0.10), transparent 62%),
+            radial-gradient(46rem 32rem ellipse at 94% 112%, rgba(147,170,120,0.09), transparent 60%),
+            radial-gradient(90rem 70rem ellipse at 50% 42%, transparent 58%, rgba(0,0,0,0.34)),
+            var(--wg-bg);
+          padding: 60px 24px 30px;
+          display: flex; flex-direction: column; align-items: center;
+          color: var(--wg-ink); font-family: var(--wg-body);
         }
-        .chd-tag {
-          position: absolute;
-          top: 14px; left: 50%;
-          transform: translateX(-50%);
-          white-space: nowrap;
-          font-family: var(--mono);
-          font-size: 10px;
-          font-weight: 700;
-          letter-spacing: 0.07em;
-          text-transform: uppercase;
-          color: rgba(242,239,225,0.25);
-          pointer-events: none;
-        }
-        .chd-headline {
-          font-family: var(--sans);
-          font-size: clamp(18px, 3vw, 24px);
-          font-weight: 800;
-          letter-spacing: -0.04em;
-          color: #f2efe1;
-          text-align: center;
-          line-height: 1.25;
-          margin: 0 0 28px;
-          max-width: 440px;
-        }
-        .chd-window {
-          width: 100%;
-          max-width: 460px;
-          background: #151b13;
-          border: 1px solid #2e3a29;
-          border-radius: 24px;
-          box-shadow: 0 40px 100px -24px rgba(0,0,0,0.85), 0 0 0 1px rgba(207,233,78,0.05);
-          overflow: hidden;
-        }
-        .chd-bar {
-          display: flex; align-items: center; gap: 6px;
-          padding: 13px 16px;
-          border-bottom: 1px solid #2e3a29;
-        }
-        .chd-dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(207,233,78,0.8); }
-        .chd-body { padding: 16px; min-height: 380px; display: flex; flex-direction: column; }
-        .wfp-head { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
-        .wfp-icon { width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(135deg,#cfe94e,#a8c62c); color: #0d110c; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; }
-        .wfp-name { font-size: 13px; font-weight: 800; color: #f2efe1; letter-spacing: -0.03em; }
-        .wfp-name span { color: #cfe94e; font-weight: 800; }
-        .wfp-back { width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,0.08); border: none; display: flex; align-items: center; justify-content: center; cursor: pointer; color: rgba(242,239,225,0.5); padding: 0; margin-right: 2px; flex-shrink: 0; }
-        .wfp-back[hidden] { display: none; }
-        .wfp-back:hover { background: rgba(255,255,255,0.14); color: rgba(242,239,225,0.85); }
-        .wfp-user { background: #cfe94e; border-radius: 13px 13px 3px 13px; padding: 8px 11px; font-size: 11.5px; font-weight: 600; color: #0d110c; max-width: 85%; margin-left: auto; margin-bottom: 10px; line-height: 1.4; }
-        .wfp-xai { background: #253022; border: 1px solid #2e3a29; border-radius: 10px; padding: 9px 11px; margin-bottom: 10px; }
-        .wfp-xai-label { font-size: 8.5px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: #cfe94e; margin-bottom: 4px; }
-        .wfp-xai-text { font-size: 11px; color: #a3b096; line-height: 1.5; }
-        .wfp-games { display: flex; gap: 6px; margin-bottom: 10px; }
-        .wfp-game { flex: 1; background: rgba(0,0,0,0.3); border-radius: 8px; border: 1px solid #2e3a29; overflow: hidden; }
-        .wfp-game-thumb { height: 46px; background: linear-gradient(135deg,#1d251a,#253022); display: flex; align-items: center; justify-content: center; font-size: 16px; }
-        .wfp-game-info { padding: 5px 6px; }
-        .wfp-game-title { font-size: 8.5px; font-weight: 600; color: rgba(242,239,225,0.85); line-height: 1.3; margin-bottom: 3px; }
-        .wfp-game-match { font-size: 8px; font-weight: 700; color: #93aa78; background: rgba(13,17,12,0.75); border-radius: 99px; padding: 1px 5px; display: inline-block; }
-        .wfp-input { background: #1d251a; border: 1px solid #2e3a29; border-radius: 99px; padding: 8px 12px; display: flex; align-items: center; gap: 8px; margin-top: auto; cursor: pointer; transition: border-color 0.18s ease; }
-        .wfp-input:hover { border-color: #93aa78; }
-        .wfp-input-text { font-size: 10.5px; color: #6d7a62; flex: 1; }
-        .wfp-send { width: 18px; height: 18px; border-radius: 50%; background: #cfe94e; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .wg-defs { position: absolute; width: 0; height: 0; pointer-events: none; }
+        .wg-tagline { position: relative; z-index: 1; text-align: center; margin: 0 0 26px; }
+        .wg-t1 { display: block; font-family: var(--wg-display); font-weight: 800; font-size: clamp(19px, 2.6vw, 28px); letter-spacing: -0.025em; line-height: 1.2; color: var(--wg-ink); }
+        .wg-t2 { display: block; font-family: var(--wg-serif); font-style: italic; font-weight: 400; font-size: clamp(24px, 4.2vw, 42px); line-height: 1.15; color: var(--wg-lime); white-space: nowrap; margin-top: 2px; }
 
-        /* Chat states (entry with suggestions -> result) */
-        .wfp-state { display: flex; flex-direction: column; flex: 1; }
-        .wfp-state[hidden] { display: none; }
-        .wfp-greeting { font-size: 16px; font-weight: 700; color: #f2efe1; letter-spacing: -0.03em; line-height: 1.2; margin-bottom: 5px; }
-        .wfp-greeting-sub { font-size: 11px; color: #a3b096; margin-bottom: 14px; line-height: 1.5; }
-        .wfp-chips-label { font-size: 9px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: #6d7a62; margin-bottom: 8px; }
-        .wfp-chip { display: block; width: 100%; text-align: left; background: #1d251a; border: 1px solid #2e3a29; border-radius: 9px; padding: 9px 11px; font-size: 11.5px; color: #a3b096; margin-bottom: 7px; line-height: 1.35; cursor: pointer; font-family: inherit; transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease; }
-        .wfp-chip:hover { background: rgba(207,233,78,0.12); border-color: rgba(207,233,78,0.45); color: #f2efe1; }
-        .wfp-chip:focus-visible { outline: 2px solid #cfe94e; outline-offset: 2px; }
-        .wfp-chip:last-of-type { margin-bottom: 14px; }
+        /* Hand-drawn doodles: float + "line boil" (three displacement frames, like frame-by-frame drawing) */
+        .wg-doodle { position: absolute; z-index: 0; pointer-events: none; animation: wgFloat var(--fd, 7s) ease-in-out var(--fdl, 0s) infinite; }
+        .wg-doodle img { display: block; width: 100%; height: auto; animation: wgBoil 0.45s steps(1) infinite; }
+        @keyframes wgBoil { 0% { filter: url(#wg-boil-0); } 33% { filter: url(#wg-boil-1); } 66% { filter: url(#wg-boil-2); } 100% { filter: url(#wg-boil-0); } }
+        @keyframes wgFloat { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-8px) rotate(calc(var(--r, 0deg) + 3deg)); } }
+        .wg-doodle--bubble { width: 66px; top: 34px; left: calc(50% - 300px); --r: -6deg; }
+        .wg-doodle--ufo { width: 76px; top: 62px; left: calc(50% + 236px); --r: 4deg; --fd: 8s; }
+        .wg-doodle--money { width: 78px; top: 46%; left: calc(50% - 450px); --r: -10deg; --fd: 9s; --fdl: .6s; }
+        .wg-doodle--bars { width: 84px; bottom: 120px; left: calc(50% + 378px); --r: 4deg; --fdl: 1.2s; }
+        @media (max-width: 1060px) { .wg-doodle--money, .wg-doodle--bars { display: none; } }
+        @media (max-width: 720px) { .wg-doodle--bubble { width: 46px; top: 18px; left: 14px; } .wg-doodle--ufo { width: 52px; top: 22px; left: auto; right: 12px; } }
 
-        /* Staggered reveal when a suggestion is chosen: the user message lands
-           as "sent", then the answer surges in piece by piece (fast). */
-        @keyframes wfpSent { from { opacity: 0; transform: translate(12px, 2px); } to { opacity: 1; transform: none; } }
-        @keyframes wfpRise { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: none; } }
-        .wfp-result > .wfp-user { animation: wfpSent 0.26s cubic-bezier(0.22,1,0.36,1) both; }
-        .wfp-result > .wfp-xai { animation: wfpRise 0.32s ease both; animation-delay: 0.18s; }
-        .wfp-result .wfp-game { animation: wfpRise 0.30s ease both; }
-        .wfp-result .wfp-game:nth-child(1) { animation-delay: 0.30s; }
-        .wfp-result .wfp-game:nth-child(2) { animation-delay: 0.38s; }
-        .wfp-result .wfp-game:nth-child(3) { animation-delay: 0.46s; }
-        /* The refine input is intentionally NOT animated; it stays anchored as a
-           persistent bar so it doesn't blink out and back between states. */
+        /* The window: a floating macOS-style chat, bevel + deep shadow */
+        .wg-window {
+          position: relative; z-index: 1; width: 100%; max-width: 700px;
+          background: var(--wg-surface); border: 1px solid var(--wg-line); border-radius: 22px; overflow: hidden;
+          box-shadow: 0 44px 90px -28px rgba(0,0,0,0.92), 0 2px 1px rgba(0,0,0,0.5), inset 0 1px 0 rgba(243,239,226,0.07);
+        }
+        .wg-bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--wg-line); background: rgba(33,40,25,0.4); }
+        .wg-light { width: 10px; height: 10px; border-radius: 50%; border: 0; padding: 0; flex-shrink: 0; transition: transform .2s ease; }
+        .wg-light.r { background: rgba(232,132,107,0.8); cursor: pointer; position: relative; }
+        .wg-light.r::after { content: ""; position: absolute; inset: -12px; } /* bigger hit area */
+        .wg-light.r:hover { transform: scale(1.25); background: var(--wg-danger); }
+        .wg-light.r:focus-visible { outline: 2px solid var(--wg-lime); outline-offset: 3px; }
+        .wg-light.a { background: rgba(227,179,65,0.85); }
+        .wg-light.g { background: rgba(168,198,44,0.9); }
+        .wg-title { flex: 1; text-align: center; font-size: 12px; font-weight: 600; letter-spacing: 0.02em; color: var(--wg-ink-dim); padding-right: 30px; }
+        .wg-title b { color: var(--wg-moss); font-weight: 400; margin-right: 6px; font-size: 11px; }
 
-        /* Entry animation: the content cascades in on load.
-           The input bar is excluded so it feels persistent. */
-        #wfpEmpty.wfp-intro > .wfp-greeting,
-        #wfpEmpty.wfp-intro > .wfp-greeting-sub,
-        #wfpEmpty.wfp-intro > .wfp-chips-label,
-        #wfpEmpty.wfp-intro > .wfp-chip { animation: wfpRise 0.30s ease both; }
-        #wfpEmpty.wfp-intro > .wfp-greeting-sub { animation-delay: 0.05s; }
-        #wfpEmpty.wfp-intro > .wfp-chips-label { animation-delay: 0.10s; }
-        #wfpEmpty.wfp-intro > .wfp-chip:nth-of-type(1) { animation-delay: 0.16s; }
-        #wfpEmpty.wfp-intro > .wfp-chip:nth-of-type(2) { animation-delay: 0.22s; }
-        #wfpEmpty.wfp-intro > .wfp-chip:nth-of-type(3) { animation-delay: 0.28s; }
+        .wg-body { position: relative; height: 430px; overflow-y: auto; padding: 20px 20px 16px; scroll-behavior: smooth; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--wg-line) transparent; }
+        .wg-row { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 18px; }
+        .wg-ava { width: 28px; height: 28px; border-radius: 8px; background: var(--wg-surface-3); color: var(--wg-lime); display: flex; align-items: center; justify-content: center; font-family: var(--wg-display); font-size: 13px; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+        .wg-msg { flex: 1; min-width: 0; }
+        .wg-bot { font-size: 14px; line-height: 1.6; color: var(--wg-ink-dim); max-width: 52ch; margin: 0; }
+        .wg-user-row { display: flex; justify-content: flex-end; margin-bottom: 18px; }
+        .wg-user { max-width: 85%; background: var(--wg-lime); color: var(--wg-bg); font-size: 14px; font-weight: 600; line-height: 1.5; padding: 9px 15px; border-radius: 16px 16px 6px 16px; }
 
+        .wg-chips[hidden] { display: none; }
+        .wg-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+        .wg-chip { font-family: var(--wg-body); font-size: 12.5px; font-weight: 600; color: var(--wg-ink-dim); background: transparent; border: 1px solid var(--wg-line); border-radius: 99px; padding: 7px 14px; min-height: 34px; cursor: pointer; transition: transform .2s ease, border-color .2s ease, color .2s ease; }
+        .wg-chip:hover { transform: translateY(-2px); border-color: var(--wg-lime); color: var(--wg-lime); }
+        .wg-chip:active { transform: scale(.95); }
+        .wg-chip:focus-visible, .wg-pill:focus-visible, .wg-why:focus-visible, .wg-x:focus-visible, .wg-pop button:focus-visible { outline: 2px solid var(--wg-lime); outline-offset: 2px; }
+
+        /* Pencil-scribble loader: draws and erases like a pencil searching */
+        .wg-loading { display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: var(--wg-ink-faint); min-height: 28px; }
+        .wg-loading svg { color: var(--wg-moss); }
+        .wg-scribble { stroke-dasharray: 1; animation: wgScribble 1.5s linear infinite; }
+        @keyframes wgScribble { 0% { stroke-dashoffset: 1; } 50% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
+
+        /* Editorial game cards, dealt onto the table */
+        .wg-cards { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; perspective: 900px; }
+        .wg-card { display: flex; flex-direction: column; background: var(--wg-surface-2); border: 1px solid var(--wg-line); border-radius: 16px; overflow: hidden; cursor: pointer; transition: transform .45s ease-out, border-color .3s ease, box-shadow .3s ease; transform-style: preserve-3d; animation: wgDeal .7s cubic-bezier(0.34, 1.56, 0.64, 1) backwards; animation-delay: calc(var(--i) * 0.3s); }
+        @keyframes wgDeal { from { opacity: 0; transform: translateY(26px) rotate(-5deg) scale(.93); } to { opacity: 1; transform: none; } }
+        .wg-card:hover { border-color: rgba(147,170,120,0.6); box-shadow: 0 22px 48px -22px rgba(0,0,0,0.85); }
+        .wg-cover { aspect-ratio: 432 / 200; overflow: hidden; background: var(--wg-surface-3); }
+        .wg-cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease-out; }
+        .wg-card:hover .wg-cover img { transform: scale(1.04); }
+        .wg-card-b { display: flex; flex-direction: column; gap: 8px; padding: 11px 12px 12px; flex: 1; }
+        .wg-name { font-family: var(--wg-display); font-size: 14px; font-weight: 700; color: var(--wg-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.3; }
+        .wg-lab { font-size: 10.5px; font-weight: 600; color: var(--wg-ink-faint); margin-top: 1px; }
+        .wg-why { align-self: flex-start; display: inline-flex; align-items: center; gap: 5px; background: none; border: 0; padding: 2px 0; font-family: var(--wg-body); font-size: 11.5px; font-weight: 600; color: var(--wg-moss); cursor: pointer; transition: color .2s; }
+        .wg-why:hover { color: var(--wg-lime); }
+        .wg-steam { margin-top: auto; display: inline-flex; align-items: center; justify-content: center; gap: 5px; background: var(--wg-lime); color: var(--wg-bg); font-size: 11.5px; font-weight: 700; border-radius: 99px; padding: 6px 10px; }
+
+        /* XAI panel: the chosen card stretches over the other two */
+        .wg-xai { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; background: var(--wg-surface-3); border: 1px solid rgba(147,170,120,0.5); border-radius: 16px; box-shadow: 0 20px 50px -12px rgba(0,0,0,0.85); overflow-y: auto; cursor: pointer; animation: wgMorph .45s cubic-bezier(0.34, 1.7, 0.5, 1) both; }
+        @keyframes wgMorph { from { opacity: 0; transform: scale(.5); } to { opacity: 1; transform: none; } }
+        .wg-xai-head { display: flex; align-items: center; gap: 12px; }
+        .wg-xai-head img { width: 86px; height: 40px; object-fit: cover; border-radius: 6px; flex-shrink: 0; }
+        .wg-xai-name { font-family: var(--wg-display); font-size: 14px; font-weight: 700; color: var(--wg-ink); }
+        .wg-xai-rev { font-size: 11px; font-weight: 700; color: var(--wg-moss); }
+        .wg-x { margin-left: auto; width: 30px; height: 30px; border-radius: 50%; border: 0; background: none; color: var(--wg-ink-faint); display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+        .wg-x:hover { background: var(--wg-line); color: var(--wg-ink); }
+        .wg-xai-k { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--wg-lime); }
+        .wg-xai-p { font-size: 13.5px; line-height: 1.6; color: var(--wg-ink-dim); margin: 3px 0 0; max-width: 64ch; }
+        .wg-xai-foot { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+        .wg-tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+        .wg-tags li { font-size: 10px; font-weight: 600; color: var(--wg-ink-dim); border: 1px solid var(--wg-line); border-radius: 99px; padding: 2px 8px; }
+
+        .wg-feedback { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; animation: wgRise .4s ease 1.2s both; }
+        @keyframes wgRise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+        .wg-fb-k { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--wg-ink-faint); margin-right: 4px; }
+        .wg-pill { font-family: var(--wg-body); font-size: 12px; font-weight: 700; border-radius: 99px; padding: 7px 14px; min-height: 34px; cursor: pointer; background: transparent; transition: transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease; }
+        .wg-pill.lime { border: 1px solid var(--wg-lime); color: var(--wg-lime); }
+        .wg-pill.lime:hover { background: var(--wg-lime); color: var(--wg-bg); transform: translateY(-2px); }
+        .wg-pill.ghost { border: 1px solid var(--wg-line); color: var(--wg-ink-dim); font-weight: 600; }
+        .wg-pill.ghost:hover { border-color: var(--wg-ink-faint); color: var(--wg-ink); }
+        .wg-in-msg { animation: wgRise .32s cubic-bezier(0.22,1,0.36,1) both; }
+
+        .wg-input { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-top: 1px solid var(--wg-line); }
+        .wg-field { flex: 1; min-width: 0; border: 1px solid var(--wg-line); background: var(--wg-surface-2); border-radius: 99px; padding: 10px 16px; font-size: 14px; color: var(--wg-ink-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .wg-send { width: 40px; height: 40px; border-radius: 50%; background: var(--wg-lime); opacity: .4; display: flex; align-items: center; justify-content: center; color: var(--wg-bg); flex-shrink: 0; }
+
+        /* The product's personality popups (red light = "don't close me", success = celebration) */
+        .wg-pop-wrap { position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(10,12,8,0.7); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+        .wg-pop { width: 100%; max-width: 290px; text-align: center; background: var(--wg-surface); border: 1px solid var(--wg-line); border-radius: 24px; padding: 24px; box-shadow: 0 30px 80px -20px rgba(0,0,0,0.8); animation: wgPop .7s cubic-bezier(0.22, 1.4, 0.36, 1) both; }
+        @keyframes wgPop { from { opacity: 0; transform: scale(.7) translateY(10px); } to { opacity: 1; transform: none; } }
+        .wg-pop img { height: 84px; width: auto; margin: 0 auto; display: block; }
+        .wg-pop-t { font-family: var(--wg-display); font-size: 20px; font-weight: 800; color: var(--wg-ink); margin: 12px 0 6px; }
+        .wg-pop-p { font-size: 13.5px; line-height: 1.55; color: var(--wg-ink-dim); margin: 0; }
+        .wg-pop button { margin-top: 18px; width: 100%; min-height: 44px; border: 0; border-radius: 99px; background: var(--wg-lime); color: var(--wg-bg); font-family: var(--wg-body); font-size: 14px; font-weight: 700; cursor: pointer; }
+        .wg-pop button:hover { background: var(--wg-lime-deep); }
+
+        .wg-cap { position: relative; z-index: 1; margin-top: 22px; font-size: 13px; line-height: 1.5; color: var(--wg-ink-faint); text-align: center; max-width: 520px; }
+
+        @media (max-width: 640px) {
+          .wg-stage { padding: 76px 12px 22px; }
+          .wg-body { height: 470px; padding: 16px 14px 14px; }
+          .wg-row { gap: 10px; }
+          .wg-cards { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-right: -14px; padding-right: 14px; scrollbar-width: none; }
+          .wg-cards::-webkit-scrollbar { display: none; }
+          .wg-card { flex: 0 0 76%; scroll-snap-align: start; }
+          .wg-xai { right: 14px; }
+          .wg-field { font-size: 13px; }
+        }
         @media (prefers-reduced-motion: reduce) {
-          .wfp-result > .wfp-user,
-          .wfp-result > .wfp-xai,
-          .wfp-result .wfp-game,
-          #wfpEmpty.wfp-intro > * { animation: none; }
+          .wg-doodle, .wg-doodle img { animation: none; }
+          .wg-doodle img { filter: url(#wg-boil-0); }
+          .wg-scribble { animation: none; stroke-dashoffset: 0; }
+          .wg-card, .wg-xai, .wg-feedback, .wg-in-msg, .wg-pop { animation: none; }
+          .wg-card { transform: none !important; }
+          .wg-body { scroll-behavior: auto; }
         }
       </style>
 
-      <div class="chd-wrap fade-up" id="chdWrap">
-        <div class="chd-tag">
-          <span lang="en">Interactive demo: the product experience</span>
-          <span lang="pt">Demo interativa: a experiência do produto</span>
-        </div>
-        <p class="chd-headline">
-          <span lang="en">Tell me what you're looking for. I'll find a game for you!</span>
-          <span lang="pt">Me diz o que você procura. Eu encontro um jogo pra você!</span>
+      <svg class="wg-defs" aria-hidden="true" focusable="false"><defs>
+        <filter id="wg-boil-0"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
+        <filter id="wg-boil-1"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="8"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
+        <filter id="wg-boil-2"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="15"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
+      </defs></svg>
+
+      <figure class="wg-stage fade-up" id="wgStage" data-anim>
+        <span class="wg-doodle wg-doodle--bubble" aria-hidden="true"><img src="WGTB-Case-img/doodles/bubble.svg" alt="" width="70" height="56"></span>
+        <span class="wg-doodle wg-doodle--ufo" aria-hidden="true"><img src="WGTB-Case-img/doodles/ufo.svg" alt="" width="76" height="90"></span>
+        <span class="wg-doodle wg-doodle--money" aria-hidden="true"><img loading="lazy" src="WGTB-Case-img/doodles/money.svg" alt="" width="78" height="60"></span>
+        <span class="wg-doodle wg-doodle--bars" aria-hidden="true"><img loading="lazy" src="WGTB-Case-img/doodles/bars.svg" alt="" width="84" height="48"></span>
+
+        <p class="wg-tagline">
+          <span class="wg-t1"><span lang="en">Tell me what you're looking for.</span><span lang="pt">Me conte o que você busca.</span></span>
+          <span class="wg-t2"><span lang="en">I'll find a game for you!</span><span lang="pt">Eu encontro um jogo para você!</span></span>
         </p>
-        <div class="chd-window">
-          <div class="chd-bar" aria-hidden="true">
-            <span class="chd-dot"></span><span class="chd-dot"></span><span class="chd-dot"></span>
+
+        <div class="wg-window" id="wgWin">
+          <div class="wg-bar">
+            <button type="button" class="wg-light r" id="wgClose" aria-label="Fechar (easter egg do produto)" data-aria-en="Close (a product easter egg)"></button>
+            <span class="wg-light a" aria-hidden="true"></span>
+            <span class="wg-light g" aria-hidden="true"></span>
+            <span class="wg-title" aria-hidden="true"><b>✦</b>WhichGameToBuy</span>
           </div>
-          <div class="chd-body" id="wfPopup">
-            <div class="wfp-head">
-              <button class="wfp-back" id="wfBack" type="button" aria-label="Voltar / Back" hidden>
-                <svg width="10" height="10" viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </button>
-              <div class="wfp-icon">✦</div>
-              <div class="wfp-name">WhichGameToBuy<span>.</span></div>
-            </div>
-
-            <!-- State A: entry / empty state with suggested questions -->
-            <div class="wfp-state wfp-intro" id="wfpEmpty">
-              <div class="wfp-greeting">
-                <span lang="en">How can I help today?</span>
-                <span lang="pt">Como posso ajudar hoje?</span>
-              </div>
-              <div class="wfp-greeting-sub">
-                <span lang="en">Describe what you're in the mood for and I'll find the perfect game.</span>
-                <span lang="pt">Descreva o que você quer jogar e eu encontro o jogo perfeito.</span>
-              </div>
-              <div class="wfp-chips-label">
-                <span lang="en">Try asking</span><span lang="pt">Experimente perguntar</span>
-              </div>
-              <button class="wfp-chip" type="button" data-target="wfpRes-1">
-                <span lang="en">Like Monkey Island: pirates, humor, puzzles</span>
-                <span lang="pt">Tipo Monkey Island: piratas, humor, puzzles</span>
-              </button>
-              <button class="wfp-chip" type="button" data-target="wfpRes-2">
-                <span lang="en">Co-op RPG I can play for 30 min</span>
-                <span lang="pt">RPG co-op pra jogar em 30 min</span>
-              </button>
-              <button class="wfp-chip" type="button" data-target="wfpRes-3">
-                <span lang="en">Something relaxing, no combat</span>
-                <span lang="pt">Algo relaxante, sem combate</span>
-              </button>
-              <div class="wfp-input" data-target="wfpRes-1" role="button" tabindex="0" aria-label="Pergunte ao WhichGameToBuy" data-aria-en="Ask WhichGameToBuy">
-                <span class="wfp-input-text"><span lang="en">Ask WhichGameToBuy...</span><span lang="pt">Pergunte ao WhichGameToBuy...</span></span>
-                <div class="wfp-send"><svg width="9" height="9" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m0 0-7-7m7 7-7 7" stroke="#0d110c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-              </div>
-            </div>
-
-            <!-- State B-1: result (Monkey Island) -->
-            <div class="wfp-state wfp-result" id="wfpRes-1" hidden>
-              <div class="wfp-user">
-                <span lang="en">Like Monkey Island: pirates, humor, puzzles</span>
-                <span lang="pt">Tipo Monkey Island: piratas, humor, puzzles</span>
-              </div>
-              <div class="wfp-xai">
-                <div class="wfp-xai-label"><span lang="en">Why these games</span><span lang="pt">Por que estes jogos</span></div>
-                <div class="wfp-xai-text">
-                  <span lang="en">Pirate-themed adventures with humor and puzzle-solving, the core of Monkey Island.</span>
-                  <span lang="pt">Aventuras com tema pirata, humor e puzzles, o núcleo de Monkey Island.</span>
+          <div class="wg-body" id="wgBody" aria-live="polite">
+            <div class="wg-row">
+              <span class="wg-ava" aria-hidden="true">✦</span>
+              <div class="wg-msg">
+                <p class="wg-bot">
+                  <span lang="en">Hi! Describe the kind of game you're craving: mood, time you have, genres you love or hate. I'll dig through Steam for you.</span>
+                  <span lang="pt">Oi! Me descreve o tipo de jogo que você tá afim: clima, tempo livre, gêneros que ama ou odeia. Eu vasculho a Steam pra você.</span>
+                </p>
+                <div class="wg-chips" id="wgChips">
+                  <button type="button" class="wg-chip" data-r="0"><span lang="en">Something cozy for 30 min a day</span><span lang="pt">Algo cozy pra 30 min por dia</span></button>
+                  <button type="button" class="wg-chip" data-r="1"><span lang="en">A hard roguelike like Hades</span><span lang="pt">Um roguelike difícil tipo Hades</span></button>
+                  <button type="button" class="wg-chip" data-r="2"><span lang="en">Co-op to play with friends</span><span lang="pt">Co-op pra jogar com os amigos</span></button>
                 </div>
               </div>
-              <div class="wfp-games">
-                <div class="wfp-game"><div class="wfp-game-thumb">🎮</div><div class="wfp-game-info"><div class="wfp-game-title">Voodoo Detective</div><div class="wfp-game-match">★ 92%</div></div></div>
-                <div class="wfp-game"><div class="wfp-game-thumb">🎮</div><div class="wfp-game-info"><div class="wfp-game-title">Lucy Dreaming</div><div class="wfp-game-match">★ 88%</div></div></div>
-                <div class="wfp-game"><div class="wfp-game-thumb">🎮</div><div class="wfp-game-info"><div class="wfp-game-title">Willy Morgan</div><div class="wfp-game-match">★ 81%</div></div></div>
-              </div>
-              <div class="wfp-input" data-action="back" role="button" tabindex="0" aria-label="Nova pergunta / New question">
-                <span class="wfp-input-text"><span lang="en">Refine your search...</span><span lang="pt">Refine sua busca...</span></span>
-                <div class="wfp-send"><svg width="9" height="9" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m0 0-7-7m7 7-7 7" stroke="#0d110c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-              </div>
             </div>
-
-            <!-- State B-2: result (co-op RPG, short sessions) -->
-            <div class="wfp-state wfp-result" id="wfpRes-2" hidden>
-              <div class="wfp-user">
-                <span lang="en">Co-op RPG I can play for 30 min</span>
-                <span lang="pt">RPG co-op pra jogar em 30 min</span>
-              </div>
-              <div class="wfp-xai">
-                <div class="wfp-xai-label"><span lang="en">Why these games</span><span lang="pt">Por que estes jogos</span></div>
-                <div class="wfp-xai-text">
-                  <span lang="en">Co-op RPGs with short sessions and fast, satisfying progress.</span>
-                  <span lang="pt">RPGs cooperativos com sessões curtas e progresso rápido e gratificante.</span>
-                </div>
-              </div>
-              <div class="wfp-games">
-                <div class="wfp-game"><div class="wfp-game-thumb">🎮</div><div class="wfp-game-info"><div class="wfp-game-title">Moonlighter</div><div class="wfp-game-match">★ 90%</div></div></div>
-                <div class="wfp-game"><div class="wfp-game-thumb">🎮</div><div class="wfp-game-info"><div class="wfp-game-title">Children of Morta</div><div class="wfp-game-match">★ 87%</div></div></div>
-                <div class="wfp-game"><div class="wfp-game-thumb">🎮</div><div class="wfp-game-info"><div class="wfp-game-title">Wizard of Legend</div><div class="wfp-game-match">★ 83%</div></div></div>
-              </div>
-              <div class="wfp-input" data-action="back" role="button" tabindex="0" aria-label="Nova pergunta / New question">
-                <span class="wfp-input-text"><span lang="en">Refine your search...</span><span lang="pt">Refine sua busca...</span></span>
-                <div class="wfp-send"><svg width="9" height="9" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m0 0-7-7m7 7-7 7" stroke="#0d110c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-              </div>
-            </div>
-
-            <!-- State B-3: result (relaxing, no combat) -->
-            <div class="wfp-state wfp-result" id="wfpRes-3" hidden>
-              <div class="wfp-user">
-                <span lang="en">Something relaxing, no combat</span>
-                <span lang="pt">Algo relaxante, sem combate</span>
-              </div>
-              <div class="wfp-xai">
-                <div class="wfp-xai-label"><span lang="en">Why these games</span><span lang="pt">Por que estes jogos</span></div>
-                <div class="wfp-xai-text">
-                  <span lang="en">Calm, combat-free experiences focused on exploration and craft.</span>
-                  <span lang="pt">Experiências calmas, sem combate, focadas em exploração e construção.</span>
-                </div>
-              </div>
-              <div class="wfp-games">
-                <div class="wfp-game"><div class="wfp-game-thumb">🎮</div><div class="wfp-game-info"><div class="wfp-game-title">Dorfromantik</div><div class="wfp-game-match">★ 94%</div></div></div>
-                <div class="wfp-game"><div class="wfp-game-thumb">🎮</div><div class="wfp-game-info"><div class="wfp-game-title">A Short Hike</div><div class="wfp-game-match">★ 91%</div></div></div>
-                <div class="wfp-game"><div class="wfp-game-thumb">🎮</div><div class="wfp-game-info"><div class="wfp-game-title">Unpacking</div><div class="wfp-game-match">★ 86%</div></div></div>
-              </div>
-              <div class="wfp-input" data-action="back" role="button" tabindex="0" aria-label="Nova pergunta / New question">
-                <span class="wfp-input-text"><span lang="en">Refine your search...</span><span lang="pt">Refine sua busca...</span></span>
-                <div class="wfp-send"><svg width="9" height="9" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m0 0-7-7m7 7-7 7" stroke="#0d110c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-              </div>
-            </div>
+            <div id="wgThread"></div>
+          </div>
+          <div class="wg-input" aria-hidden="true">
+            <span class="wg-field"><span lang="en">e.g. a relaxing farming game with a good story…</span><span lang="pt">ex: um jogo relaxante de fazenda com uma boa história…</span></span>
+            <span class="wg-send"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 13V3M8 3L3.5 7.5M8 3l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
         </div>
-      </div>
+
+        <figcaption class="wg-cap">
+          <span lang="en">Interactive demo. The answers, covers, and reasons are real ones the product gave for its three suggested prompts.</span>
+          <span lang="pt">Demo interativa. As respostas, capas e justificativas são reais, dadas pelo produto para as três sugestões dele.</span>
+        </figcaption>
+      </figure>
 
       <script>
         (function () {
-          var popup = document.getElementById('wfPopup');
-          if (!popup) return;
-          var backBtn = document.getElementById('wfBack');
-          var emptyState = document.getElementById('wfpEmpty');
-          var results = popup.querySelectorAll('.wfp-result');
+          var stage = document.getElementById('wgStage');
+          if (!stage) return;
+          var body = document.getElementById('wgBody');
+          var thread = document.getElementById('wgThread');
+          var chips = document.getElementById('wgChips');
+          var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-          function showEmpty() {
-            for (var i = 0; i < results.length; i++) results[i].hidden = true;
-            if (emptyState) { emptyState.hidden = false; }
-            if (backBtn) backBtn.hidden = true;
+          function L(en, pt) { return '<span lang="en">' + en + '</span><span lang="pt">' + pt + '</span>'; }
+          function label(p) { return p >= 95 ? L('Overwhelmingly Positive', 'Extremamente positivas') : p >= 85 ? L('Very Positive', 'Muito positivas') : L('Mostly Positive', 'Majoritariamente positivas'); }
+          var ARROW = '<svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+          var EXPAND = '<svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M6 1h3v3M9 1L5.5 4.5M4 9H1V6M1 9l3.5-3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+          // Captured from whichgametobuy (redesign build, PT run); EN is my translation of the same answers.
+          var R = [
+            { q: L('Something cozy for 30 min a day', 'Algo cozy pra 30 min por dia'),
+              reply: L('I picked a few really cozy options that fit right into short 30-minute breaks.', 'Separei algumas opções bem aconchegantes que se encaixam certinho em pausas curtas de 30 minutos.'),
+              games: [
+                { n: 'Cozy Grove', img: 'cozy-grove', p: 90, tags: [['Relaxing','Relaxante'],['Cute','Cute'],['Story Rich','Rico em história'],['Cozy','Cozy']],
+                  why: L('It was built to be played in daily doses of about 30 minutes, unlocking new tasks with each real-world day.', 'Ele foi feito especificamente para ser jogado em doses diárias de cerca de 30 minutos, liberando novas tarefas a cada dia real.') },
+                { n: 'Minami Lane', img: 'minami-lane', p: 98, tags: [['Cute','Cute'],['Casual','Casual'],['Life Sim','Life Sim'],['Relaxing','Relaxante']],
+                  why: L('A super cute management sim with short days and goals, perfect for playing a little and slowing down.', 'É um simulador de gerenciamento super fofo com dias e objetivos curtinhos, perfeito para jogar um pouco e desacelerar.') },
+                { n: 'Alba: A Wildlife Adventure', img: 'alba', p: 98, tags: [['Casual','Casual'],['Wholesome','Wholesome'],['Cozy','Cozy'],['Family Friendly','Family Friendly']],
+                  why: L('A light, relaxing adventure: explore an island and photograph animals, moving forward bit by bit with no pressure.', 'Uma aventura leve e relaxante de explorar uma ilha e fotografar animais, ideal para avançar aos poucos sem pressão.') }
+              ] },
+            { q: L('A hard roguelike like Hades', 'Um roguelike difícil tipo Hades'),
+              reply: L('If you love the frantic action and challenge of Hades, I have great intense roguelikes for you to try!', 'Se você curte a ação frenética e o desafio de Hades, tenho ótimas recomendações de roguelikes intensos para você testar!'),
+              games: [
+                { n: 'Hades II', img: 'hades-2', p: 95, tags: [['Action','Ação'],['Rogue-like','Rogue-like'],['Rogue-lite','Rogue-lite'],['Hack and Slash','Hack and Slash']],
+                  why: L('As the direct sequel, Hades II brings even more action and tougher fights against the Titan of Time.', 'Sendo a continuação direta, Hades II traz ainda mais ação e combates desafiadores contra o Titã do Tempo.') },
+                { n: 'Curse of the Dead Gods', img: 'curse-of-the-dead-gods', p: 84, tags: [['Action Roguelike','Action Roguelike'],['Isometric','Isometric'],['Dark Fantasy','Dark Fantasy'],['Rogue-lite','Rogue-lite']],
+                  why: L('Tactical, punishing isometric combat in a cursed temple full of traps.', 'Curse of the Dead Gods oferece um combate isométrico tático e punitivo em um templo maldito cheio de armadilhas.') },
+                { n: 'Have a Nice Death', img: 'have-a-nice-death', p: 86, tags: [['Action Roguelike','Action Roguelike'],['Hack and Slash','Hack and Slash'],['Singleplayer','Singleplayer'],['2D','2D']],
+                  why: L('Fast 2D action and demanding fights where you play as Death itself.', 'Have a Nice Death mistura ação 2D veloz e combates exigentes onde você joga com a própria Morte.') }
+              ] },
+            { q: L('Co-op to play with friends', 'Co-op pra jogar com os amigos'),
+              reply: L('Nice, playing with friends is always the best call! Here are some co-op picks I set aside for your crew.', 'Legal, jogar com os amigos é sempre a melhor pedida! Dá uma olhada nessas opções cooperativas que separei para vocês.'),
+              games: [
+                { n: 'PICO PARK', img: 'pico-park', p: 91, tags: [['Multiplayer','Multiplayer'],['Online Co-Op','Online Co-Op'],['Puzzle-Platformer','Puzzle-Platformer'],['Co-op','Co-op']],
+                  why: L('A great co-op puzzle game for testing communication and getting plenty of laughs out of the group.', 'PICO PARK é um jogo de puzzle cooperativo excelente para testar a comunicação e render muitas risadas com a turma.') },
+                { n: 'Unrailed!', img: 'unrailed', p: 93, tags: [['Multiplayer','Multiplayer'],['Co-op','Co-op'],['Online Co-Op','Online Co-Op'],['Local Co-Op','Local Co-Op']],
+                  why: L('It takes your whole squad working together to lay track and keep the train running through procedurally generated worlds.', 'Unrailed! exige cooperação total do seu esquadrão para construir trilhos e manter o trem funcionando em mundos gerados proceduralmente.') },
+                { n: 'Dungeon Defenders II', img: 'dungeon-defenders-2', p: 77, tags: [['Multiplayer','Multiplayer'],['Online Co-Op','Online Co-Op'],['Co-op Campaign','Co-op Campaign'],['Tower Defense','Tower Defense']],
+                  why: L('Tower defense plus action RPG, so you and your friends can take on hordes together.', 'Dungeon Defenders II combina defesa de torres e elementos de RPG de ação para você e seus amigos enfrentarem hordas juntos.') }
+              ] }
+          ];
+
+          function toBottom() { body.scrollTop = body.scrollHeight; }
+
+          function card(g, i) {
+            return '<article class="wg-card" style="--i:' + i + '" data-g="' + i + '">' +
+              '<div class="wg-cover"><img src="WGTB-Case-img/cover-' + g.img + '.webp" width="432" height="200" alt="' + g.n + '" decoding="async"></div>' +
+              '<div class="wg-card-b"><div><div class="wg-name" title="' + g.n + '">' + g.n + '</div><div class="wg-lab">' + label(g.p) + '</div></div>' +
+              '<button type="button" class="wg-why" data-g="' + i + '">' + L('Why this one?', 'Por que esse?') + EXPAND + '</button>' +
+              '<span class="wg-steam" aria-hidden="true">' + L('View on Steam', 'Ver na Steam') + ARROW + '</span></div></article>';
           }
-          function showResult(id) {
-            var target = document.getElementById(id);
-            if (!target) return;
-            if (emptyState) { emptyState.hidden = true; emptyState.classList.remove('wfp-intro'); }
-            for (var i = 0; i < results.length; i++) results[i].hidden = (results[i] !== target);
-            if (backBtn) backBtn.hidden = false;
-            // Restart the staggered reveal every time (robust even on re-select).
-            var parts = target.querySelectorAll('.wfp-user, .wfp-xai, .wfp-game');
-            for (var a = 0; a < parts.length; a++) parts[a].style.animation = 'none';
-            void target.offsetWidth; // force reflow
-            for (var b = 0; b < parts.length; b++) parts[b].style.animation = '';
+
+          function ask(r) {
+            var d = R[r];
+            chips.hidden = true;
+            thread.innerHTML =
+              '<div class="wg-user-row wg-in-msg"><p class="wg-user">' + d.q + '</p></div>' +
+              '<div class="wg-row wg-in-msg" id="wgLoad"><span class="wg-ava" aria-hidden="true">✦</span><div class="wg-loading">' +
+              '<svg viewBox="0 0 42 24" width="34" height="20" fill="none" aria-hidden="true"><path class="wg-scribble" pathLength="1" d="M3 14c4-9 10-9 13-2 2 6 8 6 10 0 3-8 9-6 12 2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+              L('Digging through the catalog…', 'Vasculhando o catálogo…') + '</div></div>';
+            toBottom();
+            setTimeout(function () {
+              var load = document.getElementById('wgLoad');
+              if (!load) return;
+              load.outerHTML =
+                '<div class="wg-row wg-in-msg" data-r="' + r + '"><span class="wg-ava" aria-hidden="true">✦</span><div class="wg-msg">' +
+                '<p class="wg-bot">' + d.reply + '</p>' +
+                '<div class="wg-cards">' + d.games.map(card).join('') + '</div>' +
+                '<div class="wg-feedback"><span class="wg-fb-k">' + L('Did this help?', 'Te ajudei?') + '</span>' +
+                '<button type="button" class="wg-pill lime" data-act="yay">✓ ' + L("That's the one!", 'Achei meu jogo!') + '</button>' +
+                '<button type="button" class="wg-pill ghost" data-act="reset">' + L('New search', 'Nova busca') + '</button></div>' +
+                '</div></div>';
+              toBottom();
+              setTimeout(toBottom, 900);
+            }, reduced ? 250 : 1300);
           }
 
-          if (backBtn) backBtn.addEventListener('click', function () { showEmpty(); });
+          function openWhy(r, i, from) {
+            var row = thread.querySelector('.wg-cards');
+            if (!row) return;
+            var old = row.querySelector('.wg-xai'); if (old) old.remove();
+            row.scrollLeft = 0;
+            var g = R[r].games[i];
+            var p = document.createElement('div');
+            p.className = 'wg-xai';
+            p.setAttribute('role', 'dialog');
+            p.style.transformOrigin = ['left center', 'center center', 'right center'][i];
+            p.innerHTML =
+              '<div class="wg-xai-head"><img src="WGTB-Case-img/cover-' + g.img + '.webp" alt="" width="86" height="40">' +
+              '<div style="min-width:0"><div class="wg-xai-name">' + g.n + '</div><div class="wg-xai-rev">★ ' + label(g.p) + ' · ' + g.p + L('% positive', '% positivas') + '</div></div>' +
+              '<button type="button" class="wg-x" aria-label="Fechar" data-aria-en="Close"><svg width="11" height="11" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1 1l8 8M9 1L1 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>' +
+              '<div><div class="wg-xai-k">' + L('Why this one?', 'Por que esse?') + '</div><p class="wg-xai-p">' + g.why + '</p></div>' +
+              '<div class="wg-xai-foot"><ul class="wg-tags">' + g.tags.map(function (t) { return '<li>' + L(t[0], t[1]) + '</li>'; }).join('') + '</ul>' +
+              '<span class="wg-steam" aria-hidden="true">' + L('View on Steam', 'Ver na Steam') + ARROW + '</span></div>';
+            p._from = from;
+            row.appendChild(p);
+            var x = p.querySelector('.wg-x');
+            if (document.documentElement.getAttribute('data-lang') === 'en') x.setAttribute('aria-label', 'Close');
+            x.focus({ preventScroll: true });
+          }
+          function closeWhy(p) { var f = p._from; p.remove(); if (f) f.focus({ preventScroll: true }); }
 
-          // Suggestion chips and the entry input advance to a result;
-          // the result's refine input goes back to the entry state.
-          popup.addEventListener('click', function (e) {
-            var trigger = e.target.closest('[data-target]');
-            if (trigger) { showResult(trigger.getAttribute('data-target')); return; }
-            if (e.target.closest('[data-action="back"]')) { showEmpty(); }
+          function popup(kind) {
+            var win = document.getElementById('wgWin');
+            if (win.querySelector('.wg-pop-wrap')) return;
+            var w = document.createElement('div');
+            w.className = 'wg-pop-wrap';
+            w.setAttribute('role', 'dialog');
+            w.setAttribute('aria-modal', 'true');
+            w.innerHTML = kind === 'yay'
+              ? '<div class="wg-pop"><img src="WGTB-Case-img/doodles/task-success.svg" alt="" width="96" height="84"><div class="wg-pop-t">' + L('Found it!', 'Achou!') + '</div><p class="wg-pop-p">' + L('Mission accomplished. May it bring you many great hours of play.', 'Missão cumprida. Que renda muitas horas de jogo!') + '</p><button type="button">' + L('Have fun!', 'Bom jogo!') + '</button></div>'
+              : '<div class="wg-pop"><img src="WGTB-Case-img/doodles/task-fail.svg" alt="" width="84" height="84"><div class="wg-pop-t">' + L("Don't close me :(", 'Não me fecha :(') + '</div><p class="wg-pop-p">' + L("I haven't even found your next game yet. One more chance?", 'Eu ainda nem achei o seu próximo jogo. Me dá mais uma chance?') + '</p><button type="button">' + L('Fine, you can stay', 'Tá bom, pode ficar') + '</button></div>';
+            var back = document.activeElement;
+            function close() { w.remove(); document.removeEventListener('keydown', esc); if (back && back.focus) back.focus({ preventScroll: true }); }
+            function esc(e) { if (e.key === 'Escape') close(); }
+            w.addEventListener('click', function (e) { if (e.target === w || e.target.closest('button')) close(); });
+            document.addEventListener('keydown', esc);
+            win.appendChild(w);
+            w.querySelector('button').focus({ preventScroll: true });
+          }
+
+          function reset() { thread.innerHTML = ''; chips.hidden = false; body.scrollTop = 0; var c = chips.querySelector('.wg-chip'); if (c) c.focus({ preventScroll: true }); }
+
+          stage.addEventListener('click', function (e) {
+            var chip = e.target.closest('.wg-chip');
+            if (chip) { ask(+chip.getAttribute('data-r')); return; }
+            if (e.target.closest('#wgClose')) { popup('sad'); return; }
+            var act = e.target.closest('[data-act]');
+            if (act) { act.getAttribute('data-act') === 'reset' ? reset() : popup('yay'); return; }
+            var xai = e.target.closest('.wg-xai');
+            if (xai) { closeWhy(xai); return; }
+            var c = e.target.closest('.wg-card');
+            if (c) {
+              var row = c.closest('[data-r]');
+              openWhy(+row.getAttribute('data-r'), +c.getAttribute('data-g'), c.querySelector('.wg-why'));
+            }
           });
-          // Keyboard support for the role="button" inputs.
-          popup.addEventListener('keydown', function (e) {
-            if (e.key !== 'Enter' && e.key !== ' ') return;
-            var t = e.target.closest('[data-target],[data-action="back"]');
-            if (!t) return;
-            e.preventDefault();
-            var id = t.getAttribute('data-target');
-            if (id) showResult(id); else showEmpty();
+          stage.addEventListener('keydown', function (e) {
+            if (e.key !== 'Escape') return;
+            var x = stage.querySelector('.wg-xai'); if (x) closeWhy(x);
           });
+
+          // 3D tilt that follows the cursor (same feel as the product's cards)
+          if (fine && !reduced) {
+            stage.addEventListener('mousemove', function (e) {
+              var c = e.target.closest('.wg-card');
+              if (!c || stage.querySelector('.wg-xai')) return;
+              var r = c.getBoundingClientRect();
+              var px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+              c.style.transitionDuration = '90ms';
+              c.style.transform = 'perspective(900px) rotateX(' + (-py * 7).toFixed(2) + 'deg) rotateY(' + (px * 7).toFixed(2) + 'deg) translateY(-4px) scale(1.012)';
+            });
+            stage.addEventListener('mouseout', function (e) {
+              var c = e.target.closest('.wg-card');
+              if (!c || c.contains(e.relatedTarget)) return;
+              c.style.transitionDuration = '450ms';
+              c.style.transform = '';
+            });
+          }
         })();
       </script>
     </div>
@@ -1534,6 +1610,231 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7m0 0H8m9 0v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
       </div>
+    </div>
+  </section>
+
+  <!-- ─── A LOOK OF ITS OWN (Dec 2026 redesign: real captures + art direction kit) ─── -->
+  <section style="padding-top: 0;">
+    <div class="container">
+      <div class="divider"></div>
+      <style>
+        .wgx-stage {
+          position: relative; overflow: hidden; margin-top: 40px;
+          border-radius: var(--radius-lg); border: 1px solid rgba(243,239,226,0.08);
+          background:
+            radial-gradient(54rem 36rem ellipse at 14% -10%, rgba(227,179,65,0.10), transparent 62%),
+            radial-gradient(46rem 32rem ellipse at 94% 112%, rgba(147,170,120,0.09), transparent 60%),
+            #0a0c08;
+          padding: 44px 44px 0;
+        }
+        .wgx-browser {
+          width: 80%; border: 1px solid #353e2c; border-bottom: 0; border-radius: 12px 12px 0 0; overflow: hidden;
+          background: #181e14; box-shadow: 0 30px 80px -30px rgba(0,0,0,0.9);
+        }
+        .wgx-bar { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; background: #212819; border-bottom: 1px solid #353e2c; }
+        .wgx-bar i { width: 9px; height: 9px; border-radius: 50%; background: #353e2c; }
+        .wgx-url { margin: 0 auto; transform: translateX(-14px); font-family: var(--mono); font-size: 11px; color: #a6b199; background: #181e14; border: 1px solid #353e2c; border-radius: 6px; padding: 3px 14px; }
+        .wgx-browser img, .wgx-phone img { display: block; width: 100%; height: auto; }
+        .wgx-phone {
+          position: absolute; right: 44px; bottom: 40px; width: 200px;
+          padding: 7px; border-radius: 36px; background: #050605; border: 1px solid #353e2c;
+          box-shadow: 0 40px 80px -24px rgba(0,0,0,0.95), inset 0 1px 1px rgba(243,239,226,0.1);
+        }
+        .wgx-phone::before { content: ""; position: absolute; top: 15px; left: 50%; transform: translateX(-50%); width: 58px; height: 17px; border-radius: 99px; background: #050605; z-index: 1; }
+        .wgx-phone-screen { border-radius: 29px; overflow: hidden; background: #0a0c08; padding-top: 26px; } /* status-bar strip so the notch doesn't cover the logo */
+        @media (max-width: 760px) {
+          .wgx-stage { padding: 24px 16px 28px; }
+          .wgx-browser { width: 100%; border-bottom: 1px solid #353e2c; border-radius: 10px; }
+          .wgx-phone { position: relative; right: auto; bottom: auto; margin: 24px auto 0; width: 210px; }
+        }
+
+        /* the art direction kit: one dark spec sheet, cells split by 1px rules */
+        .kit {
+          display: grid; grid-template-columns: repeat(12, 1fr); gap: 1px; margin-top: 16px;
+          background: #353e2c; border: 1px solid #353e2c; border-radius: var(--radius-lg); overflow: hidden;
+          color: #f3efe2;
+        }
+        .kit > div { background: #12160f; padding: 26px; min-width: 0; }
+        .kit-pal { grid-column: span 12; }
+        .kit-type { grid-column: span 7; }
+        .kit-doo { grid-column: span 5; }
+        .kit-load { grid-column: span 3; }
+        .kit-deal { grid-column: span 6; }
+        .kit-fav { grid-column: span 3; }
+        .kit-k { font-family: var(--sans); font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #93aa78; margin-bottom: 18px; }
+        .kit-p { font-family: var(--sans); font-size: 13.5px; line-height: 1.6; color: #a6b199; margin-top: 16px; max-width: 46ch; }
+
+        .sw-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; }
+        .sw-chip { height: 88px; border-radius: 10px; border: 1px solid rgba(243,239,226,0.12); }
+        .sw-name { font-family: var(--sans); font-size: 13.5px; font-weight: 600; color: #f3efe2; margin-top: 10px; }
+        .sw-role { font-family: var(--sans); font-size: 12.5px; color: #a6b199; line-height: 1.4; margin-top: 2px; }
+        .sw-hex { font-family: var(--mono); font-size: 11.5px; color: #a6b199; margin-top: 4px; }
+
+        .ty-spec + .ty-spec { margin-top: 22px; padding-top: 22px; border-top: 1px solid #252c1e; }
+        .ty-name { font-family: var(--sans); font-size: 12.5px; color: #a6b199; margin-bottom: 8px; }
+        .ty-name b { color: #f3efe2; font-weight: 600; }
+        .ty-display { font-family: "Bricolage Grotesque", var(--sans); font-weight: 800; font-size: clamp(22px, 2.6vw, 30px); letter-spacing: -0.025em; line-height: 1.15; }
+        .ty-serif { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: clamp(22px, 2.5vw, 30px); line-height: 1.2; color: #cfe94e; white-space: nowrap; display: flex; align-items: baseline; gap: 12px; }
+        .ty-serif small { font-family: var(--sans); font-style: normal; font-size: 10.5px; font-weight: 600; letter-spacing: 0.07em; color: #a6b199; border: 1px solid #353e2c; border-radius: 6px; padding: 2px 6px; transform: translateY(-4px); }
+        .ty-body { font-family: "Hanken Grotesk", var(--sans); font-size: 15px; line-height: 1.6; color: #a6b199; }
+
+        .doo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 14px; align-items: center; justify-items: center; }
+        .doo-grid span { width: 100%; max-width: 84px; height: 72px; display: flex; align-items: center; justify-content: center; }
+        .doo-grid img { max-width: 100%; max-height: 72px; width: auto; height: auto; }
+
+        .kit-load svg { display: block; width: 120px; height: auto; color: #93aa78; margin: 6px 0 0; }
+        .kit-fav svg { display: block; width: 72px; height: 72px; }
+
+        .deal-row { display: flex; gap: 10px; height: 116px; align-items: flex-end; }
+        .deal-card { flex: 1; min-width: 0; border-radius: 10px; overflow: hidden; background: #212819; border: 1px solid #353e2c; }
+        .deal-card img { display: block; width: 100%; height: auto; }
+        .deal-card i { display: block; height: 7px; margin: 9px 10px 4px; border-radius: 3px; background: rgba(243,239,226,0.22); width: 62%; }
+        .deal-card b { display: block; height: 14px; margin: 6px 10px 10px; border-radius: 99px; background: #cfe94e; }
+
+        /* motion: boil the doodles, scribble the loader, re-deal the cards; only while on screen */
+        .kit .boil { animation: wgBoil 0.45s steps(1) infinite; }
+        .kit .scrib { stroke-dasharray: 1; animation: wgScribble 1.5s linear infinite; }
+        .deal-card { animation: kitDeal 4.8s infinite; animation-delay: calc(var(--i) * 0.3s); }
+        @keyframes kitDeal {
+          0% { opacity: 0; transform: translateY(26px) rotate(-5deg) scale(.93); animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); }
+          15%, 78% { opacity: 1; transform: none; }
+          90%, 100% { opacity: 0; transform: translateY(6px); }
+        }
+        [data-anim]:not(.in-view), [data-anim]:not(.in-view) * { animation-play-state: paused !important; }
+        @media (max-width: 860px) {
+          .kit-type, .kit-doo { grid-column: span 12; }
+          .kit-load, .kit-fav { grid-column: span 6; }
+          .kit-deal { grid-column: span 12; order: 9; }
+        }
+        @media (max-width: 640px) {
+          .kit > div { padding: 22px 18px; }
+          .sw-row { grid-template-columns: repeat(4, 1fr); gap: 16px 10px; }
+          .sw-chip { height: 64px; }
+          .ty-serif { font-size: 21px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .kit .boil { animation: none; filter: url(#wg-boil-0); }
+          .kit .scrib { animation: none; stroke-dashoffset: 0; }
+          .deal-card { animation: none; }
+        }
+      </style>
+
+      <div class="two-col">
+        <div class="fade-up">
+          <h2 class="section-title">
+            <span lang="en">A look of its own</span>
+            <span lang="pt">Uma cara própria</span>
+          </h2>
+        </div>
+        <div class="section-body fade-up">
+          <p lang="en">Once it was my product, it needed an identity no store had lent it. The first version had a Matrix-style code rain behind the chat. In the redesign I traded it for something warmer: earthy charcoal, paper cream, and lime rationed as the only accent. The chat lives in a window that floats like a real one, the cards lead with the game's cover, and the doodles are drawn by hand.</p>
+          <p lang="pt">Depois que virou produto meu, ele precisava de uma identidade que nenhuma loja tinha emprestado. A primeira versão tinha uma chuva de código estilo Matrix atrás do chat. No redesign troquei por algo mais quente: carvão terroso, creme de papel e lima racionada como único acento. O chat mora numa janela que flutua como uma de verdade, os cards abrem com a capa do jogo, e os doodles são desenhados à mão.</p>
+        </div>
+      </div>
+
+      <figure class="fade-up">
+        <div class="wgx-stage">
+          <div class="wgx-browser">
+            <div class="wgx-bar" aria-hidden="true"><i></i><i></i><i></i><span class="wgx-url">whichgametobuy.com</span></div>
+            <img lang="pt" loading="lazy" decoding="async" src="WGTB-Case-img/site-desktop-pt.webp" width="2560" height="1640" alt="WhichGameToBuy no desktop: a tagline 'Me conte o que você busca. Eu encontro um jogo para você!', a janela do chat com o pedido 'Algo cozy pra 30 min por dia' e três cards com capa, nota e botão Ver na Steam, cercados por doodles desenhados à mão">
+            <img lang="en" loading="lazy" decoding="async" src="WGTB-Case-img/site-desktop-en.webp" width="2560" height="1640" alt="WhichGameToBuy on desktop: the tagline 'Tell me what you're looking for. I'll find a game for you!', the chat window with the request 'Something cozy for 30 min a day' and three cards with cover, score, and a View on Steam button, framed by hand-drawn doodles">
+          </div>
+          <div class="wgx-phone">
+            <div class="wgx-phone-screen">
+              <img lang="pt" loading="lazy" decoding="async" src="WGTB-Case-img/site-mobile-pt.webp" width="780" height="1688" alt="O mesmo resultado no celular: os cards viram um carrossel que desliza para o lado">
+              <img lang="en" loading="lazy" decoding="async" src="WGTB-Case-img/site-mobile-en.webp" width="780" height="1688" alt="The same result on a phone: the cards become a carousel that swipes sideways">
+            </div>
+          </div>
+        </div>
+        <figcaption class="brand-figcaption" style="margin-top: 14px;">
+          <span lang="en">Real captures of the redesign, desktop and phone. On a phone the three cards turn into a swipeable carousel.</span>
+          <span lang="pt">Capturas reais do redesign, no desktop e no celular. No celular os três cards viram um carrossel de deslizar.</span>
+        </figcaption>
+      </figure>
+
+      <div class="kit fade-up" data-anim>
+        <div class="kit-pal">
+          <div class="kit-k"><span lang="en">Palette</span><span lang="pt">Paleta</span></div>
+          <div class="sw-row">
+            <div><div class="sw-chip" style="background:#0a0c08"></div><div class="sw-name"><span lang="en">Charcoal</span><span lang="pt">Carvão</span></div><div class="sw-role"><span lang="en">Background</span><span lang="pt">Fundo</span></div><div class="sw-hex">#0A0C08</div></div>
+            <div><div class="sw-chip" style="background:#181e14"></div><div class="sw-name"><span lang="en">Surface</span><span lang="pt">Superfície</span></div><div class="sw-role"><span lang="en">The window</span><span lang="pt">A janela</span></div><div class="sw-hex">#181E14</div></div>
+            <div><div class="sw-chip" style="background:#353e2c"></div><div class="sw-name"><span lang="en">Line</span><span lang="pt">Linha</span></div><div class="sw-role"><span lang="en">Borders</span><span lang="pt">Bordas</span></div><div class="sw-hex">#353E2C</div></div>
+            <div><div class="sw-chip" style="background:#f3efe2"></div><div class="sw-name"><span lang="en">Paper</span><span lang="pt">Papel</span></div><div class="sw-role"><span lang="en">Text, doodles</span><span lang="pt">Texto, doodles</span></div><div class="sw-hex">#F3EFE2</div></div>
+            <div><div class="sw-chip" style="background:#93aa78"></div><div class="sw-name"><span lang="en">Moss</span><span lang="pt">Musgo</span></div><div class="sw-role"><span lang="en">Quiet links</span><span lang="pt">Links discretos</span></div><div class="sw-hex">#93AA78</div></div>
+            <div><div class="sw-chip" style="background:#cfe94e"></div><div class="sw-name"><span lang="en">Lime</span><span lang="pt">Lima</span></div><div class="sw-role"><span lang="en">The only accent</span><span lang="pt">O único acento</span></div><div class="sw-hex">#CFE94E</div></div>
+            <div><div class="sw-chip" style="background:#e3b341"></div><div class="sw-name"><span lang="en">Amber</span><span lang="pt">Âmbar</span></div><div class="sw-role"><span lang="en">Backdrop glow</span><span lang="pt">Brilho do fundo</span></div><div class="sw-hex">#E3B341</div></div>
+          </div>
+          <p class="kit-p" style="max-width: 70ch;">
+            <span lang="en">Lime only goes where the player acts: their own message, the send button, View on Steam, and the tagline. Everything else stays in charcoal and moss, so the eye always lands on the next step.</span>
+            <span lang="pt">A lima só aparece onde o jogador age: a mensagem dele, o botão de enviar, o Ver na Steam e a tagline. O resto fica em carvão e musgo, então o olho sempre cai no próximo passo.</span>
+          </p>
+        </div>
+
+        <div class="kit-type">
+          <div class="kit-k"><span lang="en">Type</span><span lang="pt">Tipografia</span></div>
+          <div class="ty-spec">
+            <div class="ty-name"><b>Bricolage Grotesque</b> · <span lang="en">titles and game names</span><span lang="pt">títulos e nomes de jogos</span></div>
+            <div class="ty-display"><span lang="en">Tell me what you're looking for.</span><span lang="pt">Me conte o que você busca.</span></div>
+          </div>
+          <div class="ty-spec">
+            <div class="ty-name"><b>Instrument Serif Italic</b> · <span lang="en">the tagline, one line in all three languages</span><span lang="pt">a tagline, uma linha só nos três idiomas</span></div>
+            <div class="ty-serif" lang="en-US"><small>EN</small>I'll find a game for you!</div>
+            <div class="ty-serif" lang="pt-BR"><small>PT</small>Eu encontro um jogo para você!</div>
+            <div class="ty-serif" lang="es"><small>ES</small>¡Yo encuentro un juego para ti!</div>
+          </div>
+          <div class="ty-spec">
+            <div class="ty-name"><b>Hanken Grotesk</b> · <span lang="en">the conversation</span><span lang="pt">a conversa</span></div>
+            <div class="ty-body"><span lang="en">Hi! Describe the kind of game you're craving: mood, time you have, genres you love or hate.</span><span lang="pt">Oi! Me descreve o tipo de jogo que você tá afim: clima, tempo livre, gêneros que ama ou odeia.</span></div>
+          </div>
+        </div>
+
+        <div class="kit-doo">
+          <div class="kit-k"><span lang="en">Hand-drawn</span><span lang="pt">Feito à mão</span></div>
+          <div class="doo-grid" aria-hidden="true">
+            <span><img class="boil" loading="lazy" src="WGTB-Case-img/doodles/bubble.svg" alt="" width="70" height="56"></span>
+            <span><img class="boil" loading="lazy" src="WGTB-Case-img/doodles/ufo.svg" alt="" width="61" height="72"></span>
+            <span><img class="boil" loading="lazy" src="WGTB-Case-img/doodles/money.svg" alt="" width="84" height="64"></span>
+            <span><img class="boil" loading="lazy" src="WGTB-Case-img/doodles/bars.svg" alt="" width="84" height="48"></span>
+            <span><img class="boil" loading="lazy" src="WGTB-Case-img/doodles/task-success.svg" alt="" width="82" height="72"></span>
+            <span><img class="boil" loading="lazy" src="WGTB-Case-img/doodles/task-fail.svg" alt="" width="72" height="72"></span>
+          </div>
+          <p class="kit-p">
+            <span lang="en">The strokes "boil": a displacement filter swaps between three frames every 0.15 s, the way frame-by-frame animation trembles. The thumbs-up and the sad face appear in the product's popups.</span>
+            <span lang="pt">O traço "ferve": um filtro de deslocamento alterna entre três quadros a cada 0,15 s, do jeito que treme uma animação quadro a quadro. O joinha e a carinha triste aparecem nos popups do produto.</span>
+          </p>
+        </div>
+
+        <div class="kit-load">
+          <div class="kit-k"><span lang="en">Loading</span><span lang="pt">Carregando</span></div>
+          <svg viewBox="0 0 42 24" fill="none" aria-hidden="true"><path class="scrib" pathLength="1" d="M3 14c4-9 10-9 13-2 2 6 8 6 10 0 3-8 9-6 12 2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p class="kit-p"><span lang="en">A pencil scribble that draws and erases while it searches.</span><span lang="pt">Um rabisco a lápis que desenha e apaga enquanto busca.</span></p>
+        </div>
+
+        <div class="kit-deal">
+          <div class="kit-k"><span lang="en">Results</span><span lang="pt">Resultados</span></div>
+          <div class="deal-row" aria-hidden="true">
+            <div class="deal-card" style="--i:0"><img loading="lazy" src="WGTB-Case-img/cover-cozy-grove.webp" alt="" width="432" height="200"><i></i><b></b></div>
+            <div class="deal-card" style="--i:1"><img loading="lazy" src="WGTB-Case-img/cover-minami-lane.webp" alt="" width="432" height="200"><i></i><b></b></div>
+            <div class="deal-card" style="--i:2"><img loading="lazy" src="WGTB-Case-img/cover-alba.webp" alt="" width="432" height="200"><i></i><b></b></div>
+          </div>
+          <p class="kit-p" style="max-width: 60ch;"><span lang="en">Picks are dealt like cards on a table: each one rises with a slight spin and settles with a small overshoot. On desktop they tilt in 3D under the cursor.</span><span lang="pt">As escolhas chegam como cartas dadas na mesa: cada uma sobe com um leve giro e assenta com um pequeno exagero. No desktop, elas inclinam em 3D sob o cursor.</span></p>
+        </div>
+
+        <div class="kit-fav">
+          <div class="kit-k">Favicon</div>
+          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0a0c08"/><rect x="1.25" y="1.25" width="61.5" height="61.5" rx="13.75" stroke="#cfe94e" stroke-opacity="0.18" stroke-width="1.5"/><path d="M20 15c11-3 21-3 28 2 6 4 6 14 0 19-5 4-12 5-19 4l-6 9 1.5-9.5C16 37 12 29 15 22c1.5-4 1-5.5 5-7Z" stroke="#cfe94e" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="26.5" cy="27.5" r="2.5" fill="#f3efe2"/><circle cx="33" cy="27.5" r="2.5" fill="#f3efe2"/><circle cx="39.5" cy="27.5" r="2.5" fill="#f3efe2"/></svg>
+          <p class="kit-p"><span lang="en">A hand-drawn speech bubble: you find your game by talking.</span><span lang="pt">Um balão de fala desenhado à mão: você acha seu jogo conversando.</span></p>
+        </div>
+      </div>
+      <script>
+        (function () {
+          // run the boil / scribble / deal loops only while they are on screen
+          var els = document.querySelectorAll('[data-anim]');
+          if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('in-view'); }); return; }
+          var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('in-view', e.isIntersecting); }); }, { rootMargin: '80px' });
+          els.forEach(function (el) { io.observe(el); });
+        })();
+      </script>
     </div>
   </section>
 
@@ -1761,7 +2062,7 @@
     </div>
   </section>
 
-  <!-- ─── DESIGNED STATES ───────────────────────────────────── -->
+  <!-- ─── DESIGNED STATES (real captures of the redesign) ───── -->
   <section style="padding-top: 0;">
     <div class="container">
       <div class="divider"></div>
@@ -1773,29 +2074,27 @@
           </h2>
         </div>
         <div class="section-body fade-up">
-          <p lang="en">A conversational product doesn't live on the happy path. Most of the design work in v1 went into the moments around the answer: how the first message gets easier, how a recommendation earns trust, and what happens when the model misses or has to say no. All four states below shipped in production.</p>
-          <p lang="pt">Um produto conversacional não vive só no caminho feliz. A maior parte do trabalho de design da v1 foi nos momentos ao redor da resposta: como a primeira mensagem fica mais fácil, como uma recomendação conquista confiança, e o que acontece quando o modelo erra ou precisa dizer não. Os quatro estados abaixo estão em produção.</p>
+          <p lang="en">A conversational product doesn't live on the happy path. Most of the design work in v1 went into the moments around the answer: how the first message gets easier, how a recommendation earns trust, and what happens when the model misses or has to say no. Every screen below is a capture of the product.</p>
+          <p lang="pt">Um produto conversacional não vive só no caminho feliz. A maior parte do trabalho de design da v1 foi nos momentos ao redor da resposta: como a primeira mensagem fica mais fácil, como uma recomendação conquista confiança, e o que acontece quando o modelo erra ou precisa dizer não. Cada tela abaixo é uma captura do produto.</p>
         </div>
       </div>
 
       <style>
-        .st-mock { background: #0d110c; border: 1px solid #2e3a29; border-radius: 14px; padding: 14px; margin-bottom: 16px; }
-        .st-mock .wfp-input { cursor: default; margin-top: 0; }
-        .st-mock .wfp-chip { cursor: default; margin-bottom: 6px; }
-        .st-bot { background: #253022; border: 1px solid #2e3a29; border-radius: 13px 13px 13px 3px; padding: 8px 11px; font-size: 11px; color: #a3b096; max-width: 90%; margin-bottom: 8px; line-height: 1.45; }
-        .st-row { display: flex; gap: 6px; flex-wrap: wrap; }
-        .st-pill { font-size: 10px; font-weight: 700; border-radius: 99px; padding: 5px 10px; }
-        .st-pill.lime { background: #cfe94e; color: #0d110c; }
-        .st-pill.ghost { border: 1px solid #2e3a29; color: #a3b096; }
+        .st-shot { aspect-ratio: 1536 / 1174; margin: -8px -8px 20px; border-radius: 14px; overflow: hidden; background: #0d100b; border: 1px solid rgba(243,239,226,0.08); }
+        .st-shot img { display: block; width: 100%; height: 100%; object-fit: contain; }
+        .st-shot--modal { display: flex; align-items: center; justify-content: center; background: radial-gradient(60% 70% at 50% 50%, #1a2015, #0a0c08); }
+        .st-shot--modal img { width: 72%; height: auto; border-radius: 16px; box-shadow: 0 30px 60px -20px rgba(0,0,0,0.9); }
+        .st-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+        .st-pair figure { margin: 0; }
+        .st-pair .st-shot { margin: 0 0 12px; }
+        @media (max-width: 768px) { .st-pair { grid-template-columns: 1fr; } }
       </style>
 
       <div class="grid-2" style="margin-top: 40px;">
         <div class="card fade-up">
-          <div class="st-mock">
-            <div class="wfp-chips-label"><span lang="en">Try asking</span><span lang="pt">Experimente perguntar</span></div>
-            <div class="wfp-chip"><span lang="en">A hard roguelike like Hades</span><span lang="pt">Um roguelike difícil tipo Hades</span></div>
-            <div class="wfp-chip" style="margin-bottom:10px;"><span lang="en">Something cozy for 30 min a day</span><span lang="pt">Algo cozy pra 30 min por dia</span></div>
-            <div class="wfp-input"><span class="wfp-input-text"><span lang="en">Describe what you're looking for</span><span lang="pt">Descreva o que você procura</span></span></div>
+          <div class="st-shot">
+            <img lang="pt" loading="lazy" decoding="async" src="WGTB-Case-img/state-entry-pt.webp" width="1536" height="1174" alt="Tela de entrada: a mensagem de boas-vindas e três sugestões de pedido, 'Algo cozy pra 30 min por dia', 'Um roguelike difícil tipo Hades' e 'Co-op pra jogar com os amigos'">
+            <img lang="en" loading="lazy" decoding="async" src="WGTB-Case-img/state-entry-en.webp" width="1536" height="1174" alt="Entry screen: the welcome message and three suggested requests, 'Something cozy for 30 min a day', 'A hard roguelike like Hades', and 'Co-op to play with friends'">
           </div>
           <div class="card-title" style="color: var(--blue);">
             <span lang="en">Entry: the blank page, solved by example</span>
@@ -1808,48 +2107,39 @@
         </div>
 
         <div class="card fade-up">
-          <div class="st-mock">
-            <div class="wfp-user"><span lang="en">Something like Disco Elysium, but shorter</span><span lang="pt">Algo tipo Disco Elysium, mas mais curto</span></div>
-            <div class="wfp-xai" style="margin-bottom: 0;">
-              <div class="wfp-xai-label"><span lang="en">Why this game</span><span lang="pt">Por que este jogo</span></div>
-              <div class="wfp-xai-text"><span lang="en">Dialogue-heavy RPG with moral choices, finishable in a weekend.</span><span lang="pt">RPG focado em diálogo com escolhas morais, terminável num fim de semana.</span></div>
-            </div>
+          <div class="st-shot">
+            <img lang="pt" loading="lazy" decoding="async" src="WGTB-Case-img/state-why-pt.webp" width="1536" height="1174" alt="Painel 'Por que esse?' aberto sobre os cards: o jogo Virtual Cottage, a nota das avaliações, a justificativa da escolha, as tags e o botão Ver na Steam">
+            <img lang="en" loading="lazy" decoding="async" src="WGTB-Case-img/state-why-en.webp" width="1536" height="1174" alt="The 'Why this one?' panel open over the cards: the game, its review score, the reason it was picked, its tags, and a View on Steam button">
           </div>
           <div class="card-title" style="color: var(--blue);">
             <span lang="en">Success: every answer explains itself</span>
             <span lang="pt">Sucesso: toda resposta se explica</span>
           </div>
           <div class="card-body" style="margin-top: 8px;">
-            <span lang="en">The XAI principle from the thesis, running in production: each card carries the reason it was picked. The justification is what turns a guess into advice worth trusting.</span>
-            <span lang="pt">O princípio de XAI da tese, rodando em produção: cada card carrega o motivo de ter sido escolhido. A justificativa é o que transforma palpite em conselho digno de confiança.</span>
+            <span lang="en">The XAI principle from the thesis, running in production: tap "Why this one?" and the card stretches over the other two with the reason it was picked. The justification is what turns a guess into advice worth trusting.</span>
+            <span lang="pt">O princípio de XAI da tese, rodando em produção: toque em "Por que esse?" e o card se estica sobre os outros dois com o motivo da escolha. A justificativa é o que transforma palpite em conselho digno de confiança.</span>
           </div>
         </div>
 
         <div class="card fade-up">
-          <div class="st-mock">
-            <div class="st-bot"><span lang="en">I couldn't find a strong match for that. Want me to loosen something?</span><span lang="pt">Não encontrei nada muito bom pra isso. Quer que eu afrouxe algum critério?</span></div>
-            <div class="st-row">
-              <span class="st-pill ghost"><span lang="en">Broaden the genre</span><span lang="pt">Ampliar o gênero</span></span>
-              <span class="st-pill ghost"><span lang="en">Ignore price</span><span lang="pt">Ignorar preço</span></span>
-            </div>
+          <div class="st-shot">
+            <img lang="pt" loading="lazy" decoding="async" src="WGTB-Case-img/state-empty-pt.webp" width="1536" height="1174" alt="Estado vazio: 'Nada na minha estante combina com isso', com a explicação de que o produto prefere admitir a recomendar algo mais ou menos, uma dica para tentar outro ângulo e as sugestões de volta">
+            <img lang="en" loading="lazy" decoding="async" src="WGTB-Case-img/state-empty-en.webp" width="1536" height="1174" alt="Empty state: 'Nothing in my shelf matches that', explaining it would rather admit it than recommend something mediocre, a hint to try another angle, and the suggestions back on screen">
           </div>
           <div class="card-title" style="color: var(--blue);">
             <span lang="en">Failure: dead ends with a way out</span>
             <span lang="pt">Falha: becos sem saída com porta</span>
           </div>
           <div class="card-body" style="margin-top: 8px;">
-            <span lang="en">When the model misses, the interface owns the recovery: it admits the miss and offers concrete ways to relax the query, instead of an empty shrug or an invented answer.</span>
-            <span lang="pt">Quando o modelo erra, a interface assume a recuperação: admite o erro e oferece jeitos concretos de relaxar a busca, em vez de dar de ombros ou inventar resposta.</span>
+            <span lang="en">When nothing in the catalog fits, it admits it and points to another angle: a mood, a genre, or a game you already love. A weak pick would cost more trust than an honest empty answer. If the request itself breaks, the message is kept and one tap retries.</span>
+            <span lang="pt">Quando nada no catálogo serve, ele admite e sugere outro ângulo: um clima, um gênero ou um jogo que você já ama. Uma escolha fraca custaria mais confiança do que uma resposta vazia honesta. Se a própria requisição quebra, a mensagem fica salva e um toque tenta de novo.</span>
           </div>
         </div>
 
         <div class="card fade-up">
-          <div class="st-mock">
-            <div class="st-bot"><span lang="en">Adult-rated games are hidden by default.</span><span lang="pt">Jogos com classificação adulta ficam ocultos por padrão.</span></div>
-            <div class="st-row">
-              <span class="st-pill lime"><span lang="en">I'm 18+, show them</span><span lang="pt">Tenho 18+, mostrar</span></span>
-              <span class="st-pill ghost"><span lang="en">Keep hidden</span><span lang="pt">Manter oculto</span></span>
-            </div>
+          <div class="st-shot st-shot--modal">
+            <img lang="pt" loading="lazy" decoding="async" src="WGTB-Case-img/state-agegate-pt.webp" width="768" height="616" alt="Age gate: '18+, Conteúdo adulto', o aviso de que jogos com conteúdo sexual explícito entrariam nas recomendações, e os botões 'Tenho 18 anos ou mais' e 'Manter filtrado'">
+            <img lang="en" loading="lazy" decoding="async" src="WGTB-Case-img/state-agegate-en.webp" width="768" height="616" alt="Age gate: '18+, Adult content', a warning that games with explicit sexual content would join the recommendations, and the buttons 'I'm 18 or older' and 'Keep it filtered'">
           </div>
           <div class="card-title" style="color: var(--blue);">
             <span lang="en">Refusal: guardrails as part of the product</span>
@@ -1860,6 +2150,33 @@
             <span lang="pt">Age gate pra conteúdo adulto, redirecionamento educado quando a conversa sai de jogos, e uma mensagem digna quando a API do tier gratuito estoura o limite diário. Dizer não também é experiência.</span>
           </div>
         </div>
+      </div>
+
+      <div class="fade-up" style="margin-top: 64px;">
+        <h3 class="sub-title">
+          <span lang="en">Personality in the corners</span>
+          <span lang="pt">Personalidade nos cantos</span>
+        </h3>
+        <p class="section-body" style="max-width: 720px; margin-top: 12px;">
+          <span lang="en">Click the red light on the window and it pleads with you to stay. And "That's the one!" answers with a hand-drawn thumbs-up. That same click is the explicit-success event in the funnel, so the celebration sits right on top of a metric.</span>
+          <span lang="pt">Clique no botão vermelho da janela e ele implora pra você ficar. E o "Achei meu jogo!" responde com um joinha desenhado à mão. Esse mesmo clique é o evento de sucesso explícito no funil, então a comemoração mora em cima de uma métrica.</span>
+        </p>
+      </div>
+      <div class="st-pair fade-up">
+        <figure>
+          <div class="st-shot">
+            <img lang="pt" loading="lazy" decoding="async" src="WGTB-Case-img/state-sad-pt.webp" width="1536" height="1174" alt="Popup ao clicar no botão vermelho da janela: uma carinha triste desenhada à mão, 'Não me fecha :(' e o botão 'Tá bom, pode ficar'">
+            <img lang="en" loading="lazy" decoding="async" src="WGTB-Case-img/state-sad-en.webp" width="1536" height="1174" alt="Popup after clicking the window's red light: a hand-drawn sad face, 'Don't close me :(' and the button 'Fine, you can stay'">
+          </div>
+          <figcaption class="brand-figcaption"><span lang="en">The red light, clicked.</span><span lang="pt">O botão vermelho, clicado.</span></figcaption>
+        </figure>
+        <figure>
+          <div class="st-shot">
+            <img lang="pt" loading="lazy" decoding="async" src="WGTB-Case-img/state-celebrate-pt.webp" width="1536" height="1174" alt="Popup de comemoração: um joinha desenhado à mão, 'Achou!', 'Missão cumprida. Que renda muitas horas de jogo!' e o botão 'Bom jogo!'">
+            <img lang="en" loading="lazy" decoding="async" src="WGTB-Case-img/state-celebrate-en.webp" width="1536" height="1174" alt="Celebration popup: a hand-drawn thumbs-up, 'Found it!', 'Mission accomplished. May it bring you many great hours of play.' and the button 'Have fun!'">
+          </div>
+          <figcaption class="brand-figcaption"><span lang="en">After "That's the one!"</span><span lang="pt">Depois do "Achei meu jogo!"</span></figcaption>
+        </figure>
       </div>
     </div>
   </section>
