@@ -1,8 +1,7 @@
 User-agent: *
 Allow: /
 
-# leftovers from an old practice project and a stray duplicate of the Santa Maria case
+# leftovers from an old practice project
 Disallow: /pages/
-Disallow: /SantaMaria-Case-img/santa-maria-case.html
 
 Sitemap: https://igordalmolin.com.br/sitemap.xml

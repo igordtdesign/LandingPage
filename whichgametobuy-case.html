@@ -2412,7 +2412,7 @@
           <span lang="pt">Full-time, part-time ou freelance, remoto também. Me escreve que eu respondo rápido.</span>
         </p>
         <div class="fade-up" style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
-          <a href="#" class="cta-btn" data-obf-email data-user="igordt" data-domain="outlook" data-tld="com">
+          <a href="#" class="cta-btn" data-obf-email="351ef9c190846d4836051ff7d5ba9e66426705eccd93b885">
             <span lang="en">Send me an email</span>
             <span lang="pt">Envie um e-mail</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m0 0-7-7m7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -2485,27 +2485,6 @@
   document.querySelectorAll('.fade-up').forEach((el, i) => {
     el.classList.add('visible');
   });
-
-  (() => {
-    const decode = (el) => {
-      const user = el.getAttribute('data-user');
-      const domain = el.getAttribute('data-domain');
-      const tld = el.getAttribute('data-tld');
-      if (!user || !domain || !tld) return;
-
-      const email = `${user}@${domain}.${tld}`;
-
-      if (el.tagName && el.tagName.toLowerCase() === 'a') {
-        el.href = `mailto:${email}`;
-      }
-
-      if (el.childElementCount === 0) {
-        el.textContent = email;
-      }
-    };
-
-    document.querySelectorAll('[data-obf-email]').forEach(decode);
-  })();
 </script>
 
 <script>

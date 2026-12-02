@@ -1573,7 +1573,7 @@
         <span lang="pt">Diretor de Arte e Visual Designer Sênior com 7+ anos em campanhas, marca, motion e design digital. Lidero um time de 10 designers e entendo de UX e <span class="nowrap">front-end</span> o bastante pra levar uma ideia do conceito ao código.</span>
       </p>
       <div class="hero-ctas">
-        <a href="#" class="btn primary" data-obf-email data-user="igordt" data-domain="outlook" data-tld="com">
+        <a href="#" class="btn primary" data-obf-email="351ef9c190846d4836051ff7d5ba9e66426705eccd93b885">
           <span lang="en">Get in touch</span>
           <span lang="pt">Entrar em contato</span>
           <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m0 0-7-7m7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -2381,7 +2381,7 @@
         <h2><span lang="en">Next project?<br>I'm in.</span><span lang="pt">Próximo projeto?<br>Tô dentro.</span></h2>
         <p><span lang="en">Full-time, part-time, or freelance, remote included. Write me and I'll answer fast.</span><span lang="pt">Full-time, part-time ou freelance, remoto também. Me escreve que eu respondo rápido.</span></p>
         <div class="band-ctas">
-          <a href="#" class="btn primary" data-obf-email data-user="igordt" data-domain="outlook" data-tld="com">
+          <a href="#" class="btn primary" data-obf-email="351ef9c190846d4836051ff7d5ba9e66426705eccd93b885">
             <span lang="en">Send me an email</span>
             <span lang="pt">Envie um e-mail</span>
             <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m0 0-7-7m7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -2394,21 +2394,6 @@
     </div>
     <div class="checker-strip" aria-hidden="true"></div>
   </section>
-
-  <script>
-    (() => {
-      const decode = (el) => {
-        const user = el.getAttribute('data-user');
-        const domain = el.getAttribute('data-domain');
-        const tld = el.getAttribute('data-tld');
-        if (!user || !domain || !tld) return;
-        const email = `${user}@${domain}.${tld}`;
-        if (el.tagName && el.tagName.toLowerCase() === 'a') { el.href = `mailto:${email}`; }
-        if (el.childElementCount === 0) { el.textContent = email; }
-      };
-      document.querySelectorAll('[data-obf-email]').forEach(decode);
-    })();
-  </script>
 
   <!-- FOOTER -->
   <footer>

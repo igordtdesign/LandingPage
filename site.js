@@ -7,6 +7,7 @@
    3. Scroll reveal for the case pages' .fade-up blocks.
    4. Privacy notice for Microsoft Clarity.
    5. Alt texts and labels follow the language.
+   6. Contact email, kept away from spam harvesters.
 */
 (function () {
   'use strict';
@@ -239,5 +240,32 @@
     if ('MutationObserver' in window) {
       new MutationObserver(apply).observe(root, { attributes: true, attributeFilter: ['data-lang'] });
     }
+  })();
+
+  // 6. Contact email. The address isn't in the HTML, and it isn't in the page
+  //    after it loads either, so harvesters that read the source or render it
+  //    find nothing. It sits XOR-encoded (hex) in data-obf-email and becomes a
+  //    mailto: only when a person points at, focuses, touches or clicks the
+  //    button. To change it, encode the new address with the same rule:
+  //    each char code XOR ((index * 29 + 92) & 255), two hex digits per char.
+  (function () {
+    function decode(hex) {
+      var out = '';
+      for (var i = 0; i < hex.length; i += 2) {
+        out += String.fromCharCode(parseInt(hex.substr(i, 2), 16) ^ ((i / 2 * 29 + 92) & 255));
+      }
+      return out;
+    }
+    document.querySelectorAll('a[data-obf-email]').forEach(function (a) {
+      var armed = false;
+      function arm() {
+        if (armed) return;
+        armed = true;
+        a.href = 'mailto:' + decode(a.getAttribute('data-obf-email'));
+      }
+      ['pointerenter', 'focus', 'touchstart', 'click'].forEach(function (t) {
+        a.addEventListener(t, arm, { passive: true });
+      });
+    });
   })();
 })();
