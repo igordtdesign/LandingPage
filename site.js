@@ -185,9 +185,9 @@
       box.setAttribute('aria-label', 'Privacy / Privacidade');
       box.hidden = true;
       box.innerHTML =
-        '<p><span lang="en">This site uses Microsoft Clarity so I can see how people use it: heatmaps and session recordings, never ads. Can it use cookies for that? ' +
+        '<p><span lang="en">This site uses Microsoft Clarity so I can see how people use it, with heatmaps and session recordings. None of it is used for ads. Can it use cookies for that? ' +
         '<a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">Microsoft\'s privacy statement</a></span>' +
-        '<span lang="pt">Este site usa o Microsoft Clarity pra eu entender como as pessoas navegam: mapas de calor e gravações de sessão, nunca anúncios. Pode usar cookies pra isso? ' +
+        '<span lang="pt">Este site usa o Microsoft Clarity pra eu entender como as pessoas navegam, com mapas de calor e gravações de sessão. Nada disso é usado pra anúncios. Pode usar cookies pra isso? ' +
         '<a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">Política de privacidade da Microsoft</a></span></p>' +
         '<div class="consent-row">' +
         '<button type="button" class="consent-no"><span lang="en">Decline</span><span lang="pt">Recusar</span></button>' +

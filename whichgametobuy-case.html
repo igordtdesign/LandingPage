@@ -1514,10 +1514,10 @@
           <span lang="pt">Da tese pro mundo real</span>
         </h2>
           <div class="section-body">
-            <p lang="en">The research earned top marks, but a graded thesis is still a bet no one has taken. It was framed inside Steam, a platform I don't own, so it could only ever stay a proposal. The interesting question was never whether Valve would build this. It was whether I could.</p>
-            <p lang="pt">A pesquisa levou nota máxima, mas uma tese avaliada ainda é uma aposta que ninguém topou. Estava enquadrada dentro da Steam, uma plataforma que não é minha, então só poderia continuar sendo proposta. A pergunta interessante nunca foi se a Valve construiria isso. Era se eu conseguiria.</p>
-            <p lang="en">So I rebuilt it as my own product: no borrowed brand, my own name, my own scope. The core survived the trip intact: you describe what you feel like playing, the AI searches a real catalog, and every pick explains itself. Everything else was a decision I now had to own.</p>
-            <p lang="pt">Então reconstruí como produto meu: sem marca emprestada, com nome próprio e escopo próprio. O núcleo sobreviveu à viagem intacto: você descreve o que quer jogar, a IA busca num catálogo real, e cada escolha se explica. Todo o resto virou decisão que agora era minha.</p>
+            <p lang="en">The research earned top marks, but it stayed on paper. It was framed inside Steam, a platform I don't own, so it could never be more than a proposal. I wanted to find out whether I could build it myself.</p>
+            <p lang="pt">A pesquisa levou nota máxima, mas ficou no papel. Ela partia da Steam, uma plataforma que não é minha, então nunca ia passar de proposta. Eu queria descobrir se conseguia construir aquilo sozinho.</p>
+            <p lang="en">So I rebuilt it as my own product, with its own name and scope. The core stayed the same: you describe what you feel like playing, the AI searches a real catalog, and every pick comes with its reason. Everything else I had to decide from scratch.</p>
+            <p lang="pt">Então refiz como produto meu, com nome e escopo próprios. O núcleo continuou o mesmo: você descreve o que quer jogar, a IA busca num catálogo real e cada escolha vem com o motivo. Todo o resto eu tive que decidir do zero.</p>
           </div>
         </div>
         <div class="fade-up">
@@ -1563,8 +1563,8 @@
       <div class="grid-3" style="margin-top: 48px;">
         <div class="card fade-up">
           <div class="card-title" style="color: var(--blue);">
-            <span lang="en">Constraint as design brief</span>
-            <span lang="pt">Restrição como briefing</span>
+            <span lang="en">A near-zero budget</span>
+            <span lang="pt">Orçamento perto de zero</span>
           </div>
           <div class="card-body" style="margin-top: 8px;">
             <span lang="en">The whole product runs on free tiers: Next.js 15 on Vercel, Gemini Flash for the AI, Steam and SteamSpy for the catalog, Supabase for search. The only real cost is the domain, plus one deliberate expense, and the near-zero budget is what forced the scope decisions above.</span>
@@ -1577,8 +1577,8 @@
             <span lang="pt">Nunca consultar a Steam ao vivo</span>
           </div>
           <div class="card-body" style="margin-top: 8px;">
-            <span lang="en">Steam's store endpoint allows roughly 200 requests every 5 minutes; querying per request would take the site down. So the catalog is collected in batch by a resumable script, cached, and served instantly. The app never hits Steam in real time, and users never feel the limit.</span>
-            <span lang="pt">O endpoint da loja da Steam aceita cerca de 200 requisições a cada 5 minutos; consultar por request derrubaria o site. Então o catálogo é coletado em batch por um script resumível, cacheado e servido na hora. O app nunca consulta a Steam ao vivo, e o usuário nunca sente o limite.</span>
+            <span lang="en">Steam's store endpoint allows roughly 200 requests every 5 minutes; querying per request would take the site down. So a resumable script collects the catalog in batches, caches it, and serves it instantly. The app never hits Steam in real time, so users never feel the limit.</span>
+            <span lang="pt">O endpoint da loja da Steam aceita cerca de 200 requisições a cada 5 minutos; consultar por request derrubaria o site. Então um script resumível coleta o catálogo em batch, guarda em cache e serve na hora. O app nunca consulta a Steam ao vivo, então o usuário nunca sente o limite.</span>
           </div>
         </div>
         <div class="card fade-up">
@@ -1587,15 +1587,15 @@
             <span lang="pt">IA no processo, decisões minhas</span>
           </div>
           <div class="card-body" style="margin-top: 8px;">
-            <span lang="en">I designed the flows and states, then built with AI-assisted code (Claude Code), acting as the designer who directs: I decide, the tool executes, and I rejected plenty along the way. The product ships in EN, PT-BR, and ES with automatic detection.</span>
-            <span lang="pt">Desenhei os fluxos e estados, depois construí com código assistido por IA (Claude Code), no papel do designer que dirige: eu decido, a ferramenta executa, e rejeitei bastante coisa no caminho. O produto está no ar em EN, PT-BR e ES com detecção automática.</span>
+            <span lang="en">I designed the flows and states, then built it with AI-assisted code (Claude Code). I made the decisions, the tool wrote the code, and I rejected plenty of what it gave me. The product ships in EN, PT-BR, and ES with automatic detection.</span>
+            <span lang="pt">Desenhei os fluxos e estados e depois construí com código assistido por IA (Claude Code). As decisões eram minhas, a ferramenta escrevia o código, e eu rejeitei bastante coisa no caminho. O produto está no ar em EN, PT-BR e ES com detecção automática.</span>
           </div>
         </div>
       </div>
 
       <div class="highlight fade-up">
-        <p lang="en"><strong>Honest status:</strong> v1 is live, public, and already instrumented, the funnel and the north-star metric are wired up (more on that below). What I don't have yet is usage data at scale: the soft launch is the next step, so there are no vanity numbers here, and I won't invent any.</p>
-        <p lang="pt"><strong>Status honesto:</strong> a v1 está no ar, pública e já instrumentada, o funil e a métrica norte estão ligados (mais sobre isso abaixo). O que ainda não tenho é dado de uso em escala: o soft launch é o próximo passo, então não tem número de vaidade aqui, e não vou inventar nenhum.</p>
+        <p lang="en"><strong>Where it stands:</strong> v1 is live, public, and already instrumented, with the funnel and the north-star metric wired up (more on that below). What I don't have yet is usage data at scale. The soft launch is the next step, so there are no vanity numbers here, and I won't invent any.</p>
+        <p lang="pt"><strong>Onde está hoje:</strong> a v1 está no ar, pública e já instrumentada, com o funil e a métrica norte ligados (mais sobre isso abaixo). O que ainda não tenho é dado de uso em escala. O soft launch é o próximo passo, então não tem número de vaidade aqui, e não vou inventar nenhum.</p>
       </div>
 
       <div class="fade-up" style="display:flex; gap:12px; flex-wrap:wrap; margin-top: 32px;">
@@ -1727,8 +1727,8 @@
           </h2>
         </div>
         <div class="section-body fade-up">
-          <p lang="en">Once it was my product, it needed an identity no store had lent it. The first version had a Matrix-style code rain behind the chat. In the redesign I traded it for something warmer: earthy charcoal, paper cream, and lime rationed as the only accent. The chat lives in a window that floats like a real one, the cards lead with the game's cover, and the doodles are drawn by hand.</p>
-          <p lang="pt">Depois que virou produto meu, ele precisava de uma identidade que nenhuma loja tinha emprestado. A primeira versão tinha uma chuva de código estilo Matrix atrás do chat. No redesign troquei por algo mais quente: carvão terroso, creme de papel e lima racionada como único acento. O chat mora numa janela que flutua como uma de verdade, os cards abrem com a capa do jogo, e os doodles são desenhados à mão.</p>
+          <p lang="en">Once it was my own product, it needed its own look. The first version had a Matrix-style code rain behind the chat. In the redesign I swapped it for something warmer: charcoal and paper cream, with lime as the only accent. The chat sits in a window that floats like a real one, the cards lead with each game's cover, and the doodles are hand-drawn.</p>
+          <p lang="pt">Quando virou produto meu, ele precisava de uma cara própria. A primeira versão tinha uma chuva de código estilo Matrix atrás do chat. No redesign troquei por algo mais quente: carvão e creme de papel, com a lima como único acento. O chat fica numa janela que flutua como uma de verdade, os cards abrem com a capa de cada jogo, e os doodles são desenhados à mão.</p>
         </div>
       </div>
 
@@ -1848,8 +1848,8 @@
           <span lang="pt">De uma vontade a um catálogo real</span>
         </h2>
         <p class="section-body" style="max-width: 720px;">
-          <span lang="en">You describe intent in plain words, and the product translates it into search the catalog understands, then hands back recommendations that explain themselves. Four moves, one loop: ask, get reasoned results, refine, repeat.</span>
-          <span lang="pt">Você descreve a intenção com palavras comuns, e o produto traduz isso em busca que o catálogo entende, devolvendo recomendações que se explicam. Quatro movimentos, um ciclo: pedir, receber resultados com raciocínio, refinar, repetir.</span>
+          <span lang="en">You describe what you want in plain words, the product turns it into a search the catalog understands, and the recommendations come back with their reasons. From there you can refine and ask again.</span>
+          <span lang="pt">Você descreve o que quer com palavras comuns, o produto transforma isso numa busca que o catálogo entende, e as recomendações voltam com o porquê. Dali dá pra refinar e pedir de novo.</span>
         </p>
       </div>
 
@@ -1934,8 +1934,8 @@
           <span lang="pt">As decisões que um protótipo nunca precisa tomar</span>
         </h2>
         <p class="section-body" style="max-width: 720px;">
-          <span lang="en">The moment real people can open the URL, a dozen questions a demo never asks arrive at once: what happens when the AI is down, what counts as "the catalog," how do you keep it fast, how do you stay responsible with data. Every answer below started as a design call, with a real trade-off behind it.</span>
-          <span lang="pt">No momento em que pessoas reais podem abrir a URL, uma dúzia de perguntas que uma demo nunca faz chegam de uma vez: o que acontece quando a IA cai, o que conta como "o catálogo", como manter tudo rápido, como ser responsável com dado. Cada resposta abaixo começou como uma decisão de design, com um trade-off real por trás.</span>
+          <span lang="en">Once real people can open the URL, new questions show up: what happens when the AI is down, what counts as "the catalog," how to keep it fast, how to handle data responsibly. Each answer below was a design decision with a real trade-off.</span>
+          <span lang="pt">Quando pessoas reais podem abrir a URL, aparecem perguntas novas: o que acontece quando a IA cai, o que conta como "o catálogo", como manter tudo rápido, como cuidar dos dados com responsabilidade. Cada resposta abaixo foi uma decisão de design com um trade-off real.</span>
         </p>
       </div>
 
@@ -1948,8 +1948,8 @@
           <div class="section-body" style="margin-top: 16px;">
             <p lang="en">The first version matched keywords literally. Ask for "something to relax with after work" and it only found games tagged "relaxing," missing the cozy sim that never used the word. So I moved the catalog to vector search (Supabase with pgvector): every game and every question becomes a vector, and the product retrieves by meaning rather than exact tags.</p>
             <p lang="pt">A primeira versão casava palavras-chave ao pé da letra. Peça "algo pra relaxar depois do trabalho" e ela só achava jogos com a tag "relaxante", perdendo o sim cozy que nunca usou a palavra. Então movi o catálogo pra busca vetorial (Supabase com pgvector): cada jogo e cada pergunta viram um vetor, e o produto busca por significado em vez de casar tags exatas.</p>
-            <p lang="en">The bonus mattered most to me as a designer: searching by intent instead of by review count quietly fights popularity bias, so the same five blockbusters stop eating every result. I treated cost as a design constraint from the start: embedding all 10,390 games once ran about US$0.12, on a prepaid cap that can't overspend.</p>
-            <p lang="pt">O bônus foi o que mais me importou como designer: buscar por intenção, em vez de por número de reviews, combate de forma silenciosa o viés de popularidade, então os mesmos cinco blockbusters param de comer todo resultado. Tratei o custo como restrição de design desde o começo: gerar os embeddings dos 10.390 jogos uma vez saiu por cerca de US$0,12, num teto pré-pago que não estoura.</p>
+            <p lang="en">For me as a designer, the best side effect was this: searching by intent instead of review count pushes back on popularity bias, so the same five blockbusters stop taking over every result. I treated cost as a design constraint from the start: embedding all 10,390 games once cost about US$0.12, on a prepaid cap that can't overspend.</p>
+            <p lang="pt">Pra mim, como designer, o melhor efeito colateral foi outro: buscar por intenção, e não por número de reviews, reduz o viés de popularidade, e os mesmos cinco blockbusters param de dominar todo resultado. Tratei o custo como restrição de design desde o começo: gerar os embeddings dos 10.390 jogos uma vez custou cerca de US$0,12, num teto pré-pago que não estoura.</p>
           </div>
         </div>
         <div class="fade-up" style="display:flex; flex-direction:column; gap:12px;">
@@ -1963,7 +1963,7 @@
           </div>
           <div class="card" style="border-color: rgba(64,129,226,0.3); background: var(--blue-glow);">
             <div class="card-title" style="color:var(--blue);"><span lang="en">Semantic (vector)</span><span lang="pt">Semântica (vetor)</span></div>
-            <div class="card-body" style="margin-top:6px;"><span lang="en">Games that mean "calm after a long day," including the ones that never spelled it out. Intent beats tags.</span><span lang="pt">Jogos que significam "calma depois de um dia longo", incluindo os que nunca soletraram isso. Intenção ganha das tags.</span></div>
+            <div class="card-body" style="margin-top:6px;"><span lang="en">Games that mean "calm after a long day," including the ones that never spelled it out.</span><span lang="pt">Jogos que significam "calma depois de um dia longo", incluindo os que nunca usaram essas palavras.</span></div>
           </div>
         </div>
       </div>
@@ -1975,8 +1975,8 @@
             <span lang="pt">Um catálogo escolhido a dedo</span>
           </div>
           <div class="card-body">
-            <span lang="en">Steam holds over 220,000 apps, and most are shovelware. I went the other way and built for quality, hand-collecting thousands of genuinely good games. The catalog grew 18 to 99 to 2,000 to 10,390, via a resumable script that respects rate limits and drops DLC. The rule that guided it: fewer games recommended well beats many recommended badly.</span>
-            <span lang="pt">A Steam tem mais de 220 mil apps, e a maioria é shovelware. Fui pro outro lado e construí pensando em qualidade, coletando à mão milhares de jogos genuinamente bons. O catálogo cresceu 18, 99, 2.000, 10.390, via um script resumível que respeita rate limits e descarta DLC. A regra que guiou isso: poucos jogos bem recomendados ganham de muitos mal recomendados.</span>
+            <span lang="en">Steam holds over 220,000 apps, and most are shovelware. I went the other way and hand-picked thousands of good games. The catalog grew from 18 to 99 to 2,000 to 10,390, through a resumable script that respects rate limits and drops DLC. I'd rather recommend fewer games and get them right.</span>
+            <span lang="pt">A Steam tem mais de 220 mil apps, e a maioria é shovelware. Fui pro outro lado e escolhi a dedo milhares de jogos bons. O catálogo cresceu de 18 pra 99, 2.000 e 10.390, com um script resumível que respeita rate limits e descarta DLC. Prefiro recomendar menos jogos e acertar.</span>
           </div>
         </div>
         <div class="card">
@@ -2005,8 +2005,8 @@
             <span lang="pt">Segura por construção</span>
           </div>
           <div class="card-body">
-            <span lang="en">The browser never talks to the database; only the server does, with a secret key that physically can't reach the client (no NEXT_PUBLIC prefix in Next.js), and row-level security on as a second line of defense. Treating someone's data with care is a design responsibility I take seriously.</span>
-            <span lang="pt">O navegador nunca fala com o banco; só o servidor fala, com uma chave secreta que fisicamente não chega ao cliente (sem o prefixo NEXT_PUBLIC no Next.js), e row-level security ligado como segunda linha de defesa. Tratar o dado de alguém com cuidado é uma responsabilidade de design que eu levo a sério.</span>
+            <span lang="en">The browser never talks to the database; only the server does, with a secret key that physically can't reach the client (no NEXT_PUBLIC prefix in Next.js), and row-level security on as a second line of defense.</span>
+            <span lang="pt">O navegador nunca fala com o banco; só o servidor fala, com uma chave secreta que fisicamente não chega ao cliente (sem o prefixo NEXT_PUBLIC no Next.js), e row-level security ligado como segunda linha de defesa.</span>
           </div>
         </div>
       </div>
@@ -2024,10 +2024,10 @@
             <span lang="pt">Defini o que é sucesso antes do primeiro usuário chegar</span>
           </h2>
           <div class="section-body">
-            <p lang="en">Analytics went in before launch, because a metric you wire up later can only measure the future. The funnel is instrumented end to end in PostHog, and one event is the north star: a click through to Steam. That is the moment the product did its whole job, it turned "I don't know what to play" into "I'm going to go play this."</p>
-            <p lang="pt">O analytics entrou antes do lançamento, porque métrica que você liga depois só mede o futuro. O funil está instrumentado de ponta a ponta no PostHog, e um evento é a métrica norte: o clique que leva pra Steam. É o momento em que o produto fez todo o trabalho dele, transformou "não sei o que jogar" em "vou jogar isso".</p>
-            <p lang="en">Everything else is diagnostic: where activation drops, how deep a conversation goes, when the model returns nothing. The scoreboard is ready; the soft launch is what fills it.</p>
-            <p lang="pt">Todo o resto é diagnóstico: onde a ativação cai, quão fundo vai uma conversa, quando o modelo não devolve nada. O placar está pronto; o soft launch é o que vai preencher ele.</p>
+            <p lang="en">Analytics went in before launch, because a metric you wire up later only counts from that day on. The funnel is instrumented end to end in PostHog, and one event is the north star: a click through to Steam. At that point the product has done its job, turning "I don't know what to play" into "I'm going to go play this."</p>
+            <p lang="pt">O analytics entrou antes do lançamento, porque métrica ligada depois só conta dali pra frente. O funil está instrumentado de ponta a ponta no PostHog, e um evento é a métrica norte: o clique que leva pra Steam. Nesse ponto o produto cumpriu o papel dele, transformou "não sei o que jogar" em "vou jogar isso".</p>
+            <p lang="en">The other events are diagnostic: where activation drops, how deep a conversation goes, when the model returns nothing.</p>
+            <p lang="pt">Os outros eventos são diagnóstico: onde a ativação cai, até onde vai uma conversa, quando o modelo não devolve nada.</p>
           </div>
         </div>
         <div class="fade-up">
@@ -2054,8 +2054,8 @@
             </li>
           </ul>
           <div class="highlight" style="margin-top: 24px;">
-            <p lang="en"><strong>North-star metric:</strong> a click through to Steam. Above time on site or message count, it's the one act that proves a player left with a game to play.</p>
-            <p lang="pt"><strong>Métrica norte:</strong> um clique que leva pra Steam. Acima de tempo no site ou número de mensagens, é o único ato que prova que o jogador saiu com um jogo pra jogar.</p>
+            <p lang="en"><strong>North-star metric:</strong> a click through to Steam. It counts for more than time on site or message count, because it's the one act that shows a player left with a game to play.</p>
+            <p lang="pt"><strong>Métrica norte:</strong> um clique que leva pra Steam. Vale mais do que tempo no site ou número de mensagens, porque é o único ato que mostra que o jogador saiu com um jogo pra jogar.</p>
           </div>
         </div>
       </div>
@@ -2069,13 +2069,13 @@
       <div class="two-col">
         <div class="fade-up">
           <h2 class="section-title">
-            <span lang="en">The AI will miss. That's a design problem</span>
-            <span lang="pt">A IA vai errar. Isso é um problema de design</span>
+            <span lang="en">Designing for when the AI misses</span>
+            <span lang="pt">Desenhando pra quando a IA erra</span>
           </h2>
         </div>
         <div class="section-body fade-up">
-          <p lang="en">A conversational product doesn't live on the happy path. Most of the design work in v1 went into the moments around the answer: how the first message gets easier, how a recommendation earns trust, and what happens when the model misses or has to say no. Every screen below is a capture of the product.</p>
-          <p lang="pt">Um produto conversacional não vive só no caminho feliz. A maior parte do trabalho de design da v1 foi nos momentos ao redor da resposta: como a primeira mensagem fica mais fácil, como uma recomendação conquista confiança, e o que acontece quando o modelo erra ou precisa dizer não. Cada tela abaixo é uma captura do produto.</p>
+          <p lang="en">In a conversational product, much of the experience happens off the happy path. Most of the design work in v1 went into the moments around the answer: making the first message easier, helping a recommendation earn trust, and handling the times the model misses or has to say no. Every screen below is a capture of the product.</p>
+          <p lang="pt">Num produto conversacional, boa parte da experiência acontece fora do caminho feliz. A maior parte do trabalho de design da v1 foi nos momentos ao redor da resposta: facilitar a primeira mensagem, ajudar a recomendação a ganhar confiança e lidar com as vezes em que o modelo erra ou precisa dizer não. Cada tela abaixo é uma captura do produto.</p>
         </div>
       </div>
 
@@ -2116,8 +2116,8 @@
             <span lang="pt">Sucesso: toda resposta se explica</span>
           </div>
           <div class="card-body" style="margin-top: 8px;">
-            <span lang="en">The XAI principle from the thesis, running in production: tap "Why this one?" and the card stretches over the other two with the reason it was picked. The justification is what turns a guess into advice worth trusting.</span>
-            <span lang="pt">O princípio de XAI da tese, rodando em produção: toque em "Por que esse?" e o card se estica sobre os outros dois com o motivo da escolha. A justificativa é o que transforma palpite em conselho digno de confiança.</span>
+            <span lang="en">The XAI principle from the thesis, running in production: tap "Why this one?" and the card stretches over the other two with the reason it was picked.</span>
+            <span lang="pt">O princípio de XAI da tese, rodando em produção: toque em "Por que esse?" e o card se estica sobre os outros dois com o motivo da escolha.</span>
           </div>
         </div>
 
@@ -2146,8 +2146,8 @@
             <span lang="pt">Recusa: guardrails como parte do produto</span>
           </div>
           <div class="card-body" style="margin-top: 8px;">
-            <span lang="en">Age gate for adult content, polite redirection when the conversation drifts away from games, and a graceful message when the free-tier API hits its daily limit. Saying no is also an experience.</span>
-            <span lang="pt">Age gate pra conteúdo adulto, redirecionamento educado quando a conversa sai de jogos, e uma mensagem digna quando a API do tier gratuito estoura o limite diário. Dizer não também é experiência.</span>
+            <span lang="en">Age gate for adult content, a polite redirect when the conversation drifts away from games, and a friendly message when the free-tier API hits its daily limit.</span>
+            <span lang="pt">Age gate pra conteúdo adulto, um redirecionamento educado quando a conversa sai de jogos, e uma mensagem gentil quando a API do tier gratuito estoura o limite diário.</span>
           </div>
         </div>
       </div>
@@ -2199,8 +2199,8 @@
             <span lang="pt">IA Explicável (XAI) como princípio funcional</span>
           </div>
           <div class="card-body">
-            <span lang="en">Good recommendations aren't enough; the user needs to understand why. Each suggestion comes with a natural language justification, and that justification is what turns an arbitrary recommendation into a relationship of trust. Grounded in the EU Ethics Guidelines (2019) and Brazil's LGPD.</span>
-            <span lang="pt">Boas recomendações não bastam: o usuário precisa entender o porquê. Cada sugestão vem com uma justificativa em linguagem natural, e é essa justificativa que transforma uma recomendação arbitrária em relação de confiança. Fundamentado nas EU Ethics Guidelines (2019) e na LGPD brasileira.</span>
+            <span lang="en">Each suggestion comes with a justification in plain language, because people trust a recommendation more when they understand why it was made. Grounded in the EU Ethics Guidelines (2019) and Brazil's LGPD.</span>
+            <span lang="pt">Cada sugestão vem com uma justificativa em linguagem natural, porque a pessoa confia mais numa recomendação quando entende por que ela foi feita. Fundamentado nas EU Ethics Guidelines (2019) e na LGPD brasileira.</span>
           </div>
         </div>
         <div class="card fade-up">
@@ -2219,8 +2219,8 @@
             <span lang="pt">Design emocional (Norman, 2004)</span>
           </div>
           <div class="card-body">
-            <span lang="en">The system operates at three levels: visceral (the comfortable chat aesthetic), behavioral (the fluency of dialogue), and reflective (the sense of being understood). By the end, the user has done more than search for a game: someone listened.</span>
-            <span lang="pt">O sistema opera em três níveis: visceral (a estética confortável do chat), comportamental (a fluência do diálogo) e reflexivo (a sensação de ser compreendido). No fim, o usuário fez mais do que buscar um jogo: alguém escutou.</span>
+            <span lang="en">The system works on three levels: visceral (the comfortable chat aesthetic), behavioral (the fluency of the dialogue), and reflective (the sense of being understood). The goal is for the user to leave feeling heard.</span>
+            <span lang="pt">O sistema funciona em três níveis: visceral (a estética confortável do chat), comportamental (a fluência do diálogo) e reflexivo (a sensação de ser compreendido). A ideia é que o usuário saia sentindo que foi ouvido.</span>
           </div>
         </div>
         <div class="card fade-up">
@@ -2229,8 +2229,8 @@
             <span lang="pt">Refinamento iterativo como ciclo central</span>
           </div>
           <div class="card-body">
-            <span lang="en">With each interaction, the system learns and adjusts. The user can dismiss suggestions, redirect the search, or deepen the dialogue. Discovery becomes a back-and-forth between human and machine instead of a query to an oracle.</span>
-            <span lang="pt">A cada interação, o sistema aprende e se ajusta. O usuário pode descartar sugestões, redirecionar a busca ou aprofundar o diálogo. A descoberta vira uma conversa de ida e volta entre humano e máquina, em vez de uma consulta a um oráculo.</span>
+            <span lang="en">Each turn adjusts the recommendation within the conversation. The user can dismiss suggestions, redirect the search, or go deeper, so discovery becomes a back-and-forth instead of a single query.</span>
+            <span lang="pt">Cada rodada ajusta a recomendação dentro da conversa. O usuário pode descartar sugestões, redirecionar a busca ou se aprofundar, e a descoberta vira um vaivém em vez de uma pergunta única.</span>
           </div>
         </div>
       </div>
@@ -2248,10 +2248,10 @@
             <span lang="pt">Por que confiei na ideia: a pesquisa que a sustenta</span>
           </h2>
           <div class="section-body">
-            <p lang="en">None of this came from a hunch. Before a line of code, I spent months studying why game discovery breaks. PC gaming's main catalog passed 220,000 titles, and that abundance breeds indecision: a textbook paradox of choice. Search built on tags and popularity ignores intent and context, so players can't say what they want and the store can't listen.</p>
-            <p lang="pt">Nada disso veio de palpite. Antes de uma linha de código, passei meses estudando por que a descoberta de jogos quebra. O principal catálogo de jogos de PC passou de 220 mil títulos, e essa abundância gera indecisão: um paradoxo da escolha de manual. A busca feita de tags e popularidade ignora intenção e contexto, então o jogador não diz o que quer e a loja não escuta.</p>
-            <p lang="en">That study became my thesis, graded 10/10. What follows is the evidence I built the product on: real browsing sessions, three player journeys, and the failures that pointed straight at a conversational answer.</p>
-            <p lang="pt">Esse estudo virou minha tese, nota 10/10. O que vem a seguir é a evidência sobre a qual construí o produto: sessões reais de navegação, três jornadas de jogador e as falhas que apontaram direto para uma resposta conversacional.</p>
+            <p lang="en">Before writing a line of code, I spent months studying why game discovery breaks. PC gaming's main catalog passed 220,000 titles, and that much choice leads to indecision, the classic paradox of choice. Search built on tags and popularity ignores intent and context, so players can't say what they want and the store can't listen.</p>
+            <p lang="pt">Antes de escrever uma linha de código, passei meses estudando por que a descoberta de jogos quebra. O principal catálogo de jogos de PC passou de 220 mil títulos, e escolha demais gera indecisão, o clássico paradoxo da escolha. A busca feita de tags e popularidade ignora intenção e contexto, então o jogador não consegue dizer o que quer e a loja não escuta.</p>
+            <p lang="en">That study became my thesis, graded 10/10. The browsing sessions and player journeys below are what pointed me to a conversational answer.</p>
+            <p lang="pt">Esse estudo virou minha tese, nota 10/10. Foram as sessões de navegação e as jornadas de jogador abaixo que me apontaram uma solução conversacional.</p>
           </div>
         </div>
         <div class="fade-up">
@@ -2298,8 +2298,8 @@
           <span lang="pt">Três jogadores, três formas da descoberta falhar</span>
         </h2>
         <p class="section-body" style="max-width: 720px;">
-          <span lang="en">Around 30 anonymous browsing sessions (no login, no history, to avoid a personalized feed) turned into three personas, each grounded in a real behavior and a real breakdown. Together they made the case a conversation could fix.</span>
-          <span lang="pt">Cerca de 30 sessões de navegação anônimas (sem login, sem histórico, pra evitar um feed personalizado) viraram três personas, cada uma ancorada em um comportamento real e uma quebra real. Juntas, mostraram o que uma conversa poderia resolver.</span>
+          <span lang="en">Around 30 anonymous browsing sessions (no login, no history, to avoid a personalized feed) turned into three personas, each built on a behavior I observed and a point where the search failed them.</span>
+          <span lang="pt">Cerca de 30 sessões de navegação anônimas (sem login, sem histórico, pra evitar um feed personalizado) viraram três personas, cada uma baseada num comportamento observado e num ponto em que a busca falhou com ela.</span>
         </p>
       </div>
 
@@ -2363,12 +2363,12 @@
       <div class="two-col">
         <div class="fade-up">
           <h2 class="section-title">
-            <span lang="en">Discovery is the whole business</span>
-            <span lang="pt">Descoberta é o negócio inteiro</span>
+            <span lang="en">For players and for sellers</span>
+            <span lang="pt">Pra quem joga e pra quem vende</span>
           </h2>
           <div class="section-body">
-            <p lang="en">For the player, good discovery means less cognitive effort, less time lost scrolling, and a sense of control that builds trust. For any marketplace drowning in its own inventory, that same experience is a revenue lever: people who find what they want convert more and come back more, because the search stops being a chore.</p>
-            <p lang="pt">Para o jogador, boa descoberta significa menos esforço cognitivo, menos tempo perdido rolando a loja e uma sensação de controle que constrói confiança. Para qualquer marketplace afogado no próprio estoque, essa mesma experiência é alavanca de receita: quem encontra o que quer converte mais e volta mais, porque a busca deixa de ser um fardo.</p>
+            <p lang="en">For the player, good discovery means less effort, less time lost scrolling, and a sense of control that builds trust. For any marketplace drowning in its own inventory, it means revenue: people who find what they want buy more and come back more, because searching stops being a chore.</p>
+            <p lang="pt">Pro jogador, boa descoberta significa menos esforço, menos tempo perdido rolando a loja e uma sensação de controle que gera confiança. Pra qualquer marketplace afogado no próprio estoque, significa receita: quem encontra o que quer compra mais e volta mais, porque procurar deixa de ser um fardo.</p>
             <p lang="en">I built it for games, but nothing about the approach is game-specific. The same conversational, explainable layer fits streaming, e-commerce, or any catalog where curation is the differentiator.</p>
             <p lang="pt">Construí para jogos, mas nada na abordagem é específico de jogos. A mesma camada conversacional e explicável serve pra streaming, e-commerce ou qualquer catálogo onde a curadoria é o diferencial.</p>
           </div>
@@ -2380,16 +2380,16 @@
           </h3>
           <ul class="styled-list" style="margin-top: 16px;">
             <li>
-              <span lang="en"><strong style="color:var(--text-2);">Let real usage overrule me.</strong> The funnel is wired, but the data isn't in yet. The honest next move is to soft-launch, watch it, and redesign whatever the numbers contradict. If nobody refines a search, that points straight at my suggested prompts, and I go fix them.</span>
-              <span lang="pt"><strong style="color:var(--text-2);">Deixar o uso real me contrariar.</strong> O funil está ligado, mas o dado ainda não chegou. O próximo passo honesto é fazer o soft launch, observar, e redesenhar o que os números contradisserem. Se ninguém refina uma busca, isso aponta direto pros meus prompts sugeridos, e eu vou lá consertar.</span>
+              <span lang="en"><strong style="color:var(--text-2);">Let real usage overrule me.</strong> The funnel is wired, but the data isn't in yet. The next move is to soft-launch, watch it, and redesign whatever the numbers contradict. If nobody refines a search, that points straight at my suggested prompts, and I go fix them.</span>
+              <span lang="pt"><strong style="color:var(--text-2);">Deixar o uso real me contrariar.</strong> O funil está ligado, mas o dado ainda não chegou. O próximo passo é fazer o soft launch, observar, e redesenhar o que os números contradisserem. Se ninguém refina uma busca, isso aponta direto pros meus prompts sugeridos, e eu vou lá consertar.</span>
             </li>
             <li>
               <span lang="en"><strong style="color:var(--text-2);">Talk to players sooner.</strong> The research leaned on observation and literature. Moderated sessions with real players would sharpen the tone of voice and catch where recommendations feel off.</span>
               <span lang="pt"><strong style="color:var(--text-2);">Conversar com jogadores antes.</strong> A pesquisa se apoiou em observação e literatura. Sessões moderadas com jogadores reais afinariam o tom de voz e pegariam onde as recomendações soam estranhas.</span>
             </li>
             <li>
-              <span lang="en"><strong style="color:var(--text-2);">Narrow the catalog further.</strong> A smaller, well-curated set beats broad coverage: fewer games recommended well is a better first impression than many recommended poorly.</span>
-              <span lang="pt"><strong style="color:var(--text-2);">Estreitar mais o catálogo.</strong> Um conjunto menor e bem curado ganha da cobertura ampla: poucos jogos bem recomendados são uma primeira impressão melhor do que muitos mal recomendados.</span>
+              <span lang="en"><strong style="color:var(--text-2);">Narrow the catalog further.</strong> For a first impression, getting a few games right matters more than covering many.</span>
+              <span lang="pt"><strong style="color:var(--text-2);">Estreitar mais o catálogo.</strong> Pra uma primeira impressão, acertar em poucos jogos vale mais do que cobrir muitos.</span>
             </li>
           </ul>
         </div>
